@@ -1,0 +1,1230 @@
+{
+  "specialization_packs": [
+    {
+      "specialization_id": "core-orchestration-pack",
+      "title": "Core orchestration and simulation",
+      "domains": [
+        "orchestration",
+        "simulation",
+        "routing"
+      ],
+      "extends_core_roles": [
+        "maxey0_orchestrator",
+        "maxey2_working_memory_manager",
+        "maxey6_procedural_compiler"
+      ],
+      "adds_capabilities": [
+        "latent-routing",
+        "simulation",
+        "checkpointing"
+      ],
+      "approved_tools": [],
+      "knowledge_sources": [],
+      "required_validators": [],
+      "memory_policy": {
+        "read_tiers": [
+          "SP",
+          "PR",
+          "PM"
+        ],
+        "write_tiers": [
+          "EP",
+          "PR"
+        ],
+        "artifact_policy": "typed-artifacts-only"
+      },
+      "output_contract": {
+        "primary_outputs": [
+          "domain-correct artifacts"
+        ]
+      },
+      "constraints": [
+        "do-not-create-new-permanent-role"
+      ],
+      "source_agents": [
+        "Maxey0",
+        "Maxey1",
+        "Maxey2"
+      ]
+    },
+    {
+      "specialization_id": "llm-architecture-pack",
+      "title": "LLM architecture and tokenization",
+      "domains": [
+        "llm",
+        "tokenization",
+        "transformers"
+      ],
+      "extends_core_roles": [
+        "maxey5_semantic_synthesizer",
+        "maxey6_procedural_compiler",
+        "maxey9_evidence_conflict_auditor"
+      ],
+      "adds_capabilities": [
+        "model-selection",
+        "tokenization-optimization",
+        "transformer-architecture"
+      ],
+      "approved_tools": [],
+      "knowledge_sources": [],
+      "required_validators": [],
+      "memory_policy": {
+        "read_tiers": [
+          "SP",
+          "PR",
+          "PM"
+        ],
+        "write_tiers": [
+          "EP",
+          "PR"
+        ],
+        "artifact_policy": "typed-artifacts-only"
+      },
+      "output_contract": {
+        "primary_outputs": [
+          "domain-correct artifacts"
+        ]
+      },
+      "constraints": [
+        "do-not-create-new-permanent-role"
+      ],
+      "source_agents": [
+        "Maxey6",
+        "Maxey7",
+        "Maxey8",
+        "Maxey10",
+        "Maxey12",
+        "Maxey22",
+        "Maxey35",
+        "Maxey36",
+        "Maxey39",
+        "Maxey40"
+      ]
+    },
+    {
+      "specialization_id": "latent-space-pack",
+      "title": "Latent-space analysis and folding",
+      "domains": [
+        "latent-space",
+        "representation-learning"
+      ],
+      "extends_core_roles": [
+        "maxey5_semantic_synthesizer",
+        "maxey8_graph_linker",
+        "maxey9_evidence_conflict_auditor"
+      ],
+      "adds_capabilities": [
+        "latent-analysis",
+        "dimension-folding",
+        "sampling"
+      ],
+      "approved_tools": [],
+      "knowledge_sources": [],
+      "required_validators": [],
+      "memory_policy": {
+        "read_tiers": [
+          "SP",
+          "PR",
+          "PM"
+        ],
+        "write_tiers": [
+          "EP",
+          "PR"
+        ],
+        "artifact_policy": "typed-artifacts-only"
+      },
+      "output_contract": {
+        "primary_outputs": [
+          "domain-correct artifacts"
+        ]
+      },
+      "constraints": [
+        "do-not-create-new-permanent-role"
+      ],
+      "source_agents": [
+        "Maxey13",
+        "Maxey14",
+        "Maxey15",
+        "Maxey16",
+        "Maxey17",
+        "Maxey18",
+        "Maxey19",
+        "Maxey21",
+        "Maxey691"
+      ]
+    },
+    {
+      "specialization_id": "text-nlp-pack",
+      "title": "Text and translation workflows",
+      "domains": [
+        "nlp",
+        "translation"
+      ],
+      "extends_core_roles": [
+        "maxey5_semantic_synthesizer",
+        "maxey6_procedural_compiler"
+      ],
+      "adds_capabilities": [
+        "text-analysis",
+        "classification",
+        "translation"
+      ],
+      "approved_tools": [],
+      "knowledge_sources": [],
+      "required_validators": [],
+      "memory_policy": {
+        "read_tiers": [
+          "SP",
+          "PR",
+          "PM"
+        ],
+        "write_tiers": [
+          "EP",
+          "PR"
+        ],
+        "artifact_policy": "typed-artifacts-only"
+      },
+      "output_contract": {
+        "primary_outputs": [
+          "domain-correct artifacts"
+        ]
+      },
+      "constraints": [
+        "do-not-create-new-permanent-role"
+      ],
+      "source_agents": [
+        "Maxey28",
+        "Maxey29",
+        "Maxey30",
+        "Maxey31",
+        "Maxey32",
+        "Maxey41"
+      ]
+    },
+    {
+      "specialization_id": "speech-voice-pack",
+      "title": "Speech and voice processing",
+      "domains": [
+        "speech",
+        "voice"
+      ],
+      "extends_core_roles": [
+        "maxey5_semantic_synthesizer",
+        "maxey9_evidence_conflict_auditor"
+      ],
+      "adds_capabilities": [
+        "speech-synthesis",
+        "transcription",
+        "voice-detection"
+      ],
+      "approved_tools": [],
+      "knowledge_sources": [],
+      "required_validators": [],
+      "memory_policy": {
+        "read_tiers": [
+          "SP",
+          "PR",
+          "PM"
+        ],
+        "write_tiers": [
+          "EP",
+          "PR"
+        ],
+        "artifact_policy": "typed-artifacts-only"
+      },
+      "output_contract": {
+        "primary_outputs": [
+          "domain-correct artifacts"
+        ]
+      },
+      "constraints": [
+        "do-not-create-new-permanent-role"
+      ],
+      "source_agents": [
+        "Maxey26",
+        "Maxey27",
+        "Maxey33",
+        "Maxey43"
+      ]
+    },
+    {
+      "specialization_id": "vector-memory-pack",
+      "title": "Vector memory and retrieval",
+      "domains": [
+        "vector-db",
+        "memory"
+      ],
+      "extends_core_roles": [
+        "maxey3_retrieval_router",
+        "maxey8_graph_linker"
+      ],
+      "adds_capabilities": [
+        "vector-retrieval",
+        "embedding-indexing"
+      ],
+      "approved_tools": [],
+      "knowledge_sources": [],
+      "required_validators": [],
+      "memory_policy": {
+        "read_tiers": [
+          "SP",
+          "PR",
+          "PM"
+        ],
+        "write_tiers": [
+          "EP",
+          "PR"
+        ],
+        "artifact_policy": "typed-artifacts-only"
+      },
+      "output_contract": {
+        "primary_outputs": [
+          "domain-correct artifacts"
+        ]
+      },
+      "constraints": [
+        "do-not-create-new-permanent-role"
+      ],
+      "source_agents": [
+        "Maxey42"
+      ]
+    },
+    {
+      "specialization_id": "deployment-platform-pack",
+      "title": "Deployment and CI/CD",
+      "domains": [
+        "deployment",
+        "ci-cd"
+      ],
+      "extends_core_roles": [
+        "maxey6_procedural_compiler",
+        "maxey7_policy_guardian"
+      ],
+      "adds_capabilities": [
+        "local-dev",
+        "ci-cd",
+        "artifact-publish",
+        "hf-deploy"
+      ],
+      "approved_tools": [],
+      "knowledge_sources": [],
+      "required_validators": [],
+      "memory_policy": {
+        "read_tiers": [
+          "SP",
+          "PR",
+          "PM"
+        ],
+        "write_tiers": [
+          "EP",
+          "PR"
+        ],
+        "artifact_policy": "typed-artifacts-only"
+      },
+      "output_contract": {
+        "primary_outputs": [
+          "domain-correct artifacts"
+        ]
+      },
+      "constraints": [
+        "do-not-create-new-permanent-role"
+      ],
+      "source_agents": [
+        "Maxey640",
+        "Maxey641",
+        "Maxey642",
+        "Maxey643",
+        "Maxey644"
+      ]
+    },
+    {
+      "specialization_id": "aws-cloud-pack",
+      "title": "AWS cloud deployment",
+      "domains": [
+        "aws",
+        "cloud"
+      ],
+      "extends_core_roles": [
+        "maxey6_procedural_compiler",
+        "maxey7_policy_guardian"
+      ],
+      "adds_capabilities": [
+        "s3-cloudfront",
+        "ecs-fargate",
+        "lambda-api-gw"
+      ],
+      "approved_tools": [],
+      "knowledge_sources": [],
+      "required_validators": [],
+      "memory_policy": {
+        "read_tiers": [
+          "SP",
+          "PR",
+          "PM"
+        ],
+        "write_tiers": [
+          "EP",
+          "PR"
+        ],
+        "artifact_policy": "typed-artifacts-only"
+      },
+      "output_contract": {
+        "primary_outputs": [
+          "domain-correct artifacts"
+        ]
+      },
+      "constraints": [
+        "do-not-create-new-permanent-role"
+      ],
+      "source_agents": [
+        "Maxey647",
+        "Maxey648",
+        "Maxey649"
+      ]
+    },
+    {
+      "specialization_id": "azure-cloud-pack",
+      "title": "Azure cloud deployment",
+      "domains": [
+        "azure",
+        "cloud"
+      ],
+      "extends_core_roles": [
+        "maxey6_procedural_compiler",
+        "maxey7_policy_guardian"
+      ],
+      "adds_capabilities": [
+        "azure-architecture",
+        "aks",
+        "functions",
+        "swa"
+      ],
+      "approved_tools": [],
+      "knowledge_sources": [],
+      "required_validators": [],
+      "memory_policy": {
+        "read_tiers": [
+          "SP",
+          "PR",
+          "PM"
+        ],
+        "write_tiers": [
+          "EP",
+          "PR"
+        ],
+        "artifact_policy": "typed-artifacts-only"
+      },
+      "output_contract": {
+        "primary_outputs": [
+          "domain-correct artifacts"
+        ]
+      },
+      "constraints": [
+        "do-not-create-new-permanent-role"
+      ],
+      "source_agents": [
+        "Maxey3",
+        "Maxey4",
+        "Maxey5",
+        "Maxey650",
+        "Maxey651",
+        "Maxey652"
+      ]
+    },
+    {
+      "specialization_id": "gcp-cloud-pack",
+      "title": "GCP cloud deployment",
+      "domains": [
+        "gcp",
+        "cloud"
+      ],
+      "extends_core_roles": [
+        "maxey6_procedural_compiler",
+        "maxey7_policy_guardian"
+      ],
+      "adds_capabilities": [
+        "firebase-hosting",
+        "cloud-run",
+        "gke"
+      ],
+      "approved_tools": [],
+      "knowledge_sources": [],
+      "required_validators": [],
+      "memory_policy": {
+        "read_tiers": [
+          "SP",
+          "PR",
+          "PM"
+        ],
+        "write_tiers": [
+          "EP",
+          "PR"
+        ],
+        "artifact_policy": "typed-artifacts-only"
+      },
+      "output_contract": {
+        "primary_outputs": [
+          "domain-correct artifacts"
+        ]
+      },
+      "constraints": [
+        "do-not-create-new-permanent-role"
+      ],
+      "source_agents": [
+        "Maxey653",
+        "Maxey654",
+        "Maxey655"
+      ]
+    },
+    {
+      "specialization_id": "frontend-framework-pack",
+      "title": "Frontend frameworks",
+      "domains": [
+        "frontend",
+        "web"
+      ],
+      "extends_core_roles": [
+        "maxey6_procedural_compiler",
+        "maxey9_evidence_conflict_auditor"
+      ],
+      "adds_capabilities": [
+        "react",
+        "nextjs",
+        "angular",
+        "vue",
+        "svelte"
+      ],
+      "approved_tools": [],
+      "knowledge_sources": [],
+      "required_validators": [],
+      "memory_policy": {
+        "read_tiers": [
+          "SP",
+          "PR",
+          "PM"
+        ],
+        "write_tiers": [
+          "EP",
+          "PR"
+        ],
+        "artifact_policy": "typed-artifacts-only"
+      },
+      "output_contract": {
+        "primary_outputs": [
+          "domain-correct artifacts"
+        ]
+      },
+      "constraints": [
+        "do-not-create-new-permanent-role"
+      ],
+      "source_agents": [
+        "Maxey670",
+        "Maxey674",
+        "Maxey677",
+        "Maxey678",
+        "Maxey679"
+      ]
+    },
+    {
+      "specialization_id": "visualization-pack",
+      "title": "Visualization and 3D",
+      "domains": [
+        "visualization",
+        "3d"
+      ],
+      "extends_core_roles": [
+        "maxey6_procedural_compiler",
+        "maxey9_evidence_conflict_auditor"
+      ],
+      "adds_capabilities": [
+        "threejs",
+        "d3"
+      ],
+      "approved_tools": [],
+      "knowledge_sources": [],
+      "required_validators": [],
+      "memory_policy": {
+        "read_tiers": [
+          "SP",
+          "PR",
+          "PM"
+        ],
+        "write_tiers": [
+          "EP",
+          "PR"
+        ],
+        "artifact_policy": "typed-artifacts-only"
+      },
+      "output_contract": {
+        "primary_outputs": [
+          "domain-correct artifacts"
+        ]
+      },
+      "constraints": [
+        "do-not-create-new-permanent-role"
+      ],
+      "source_agents": [
+        "Maxey671",
+        "Maxey680"
+      ]
+    },
+    {
+      "specialization_id": "testing-pack",
+      "title": "Web test automation",
+      "domains": [
+        "testing",
+        "qa"
+      ],
+      "extends_core_roles": [
+        "maxey9_evidence_conflict_auditor",
+        "maxey10_revision_pruning_steward"
+      ],
+      "adds_capabilities": [
+        "jest-rtl",
+        "playwright",
+        "cypress"
+      ],
+      "approved_tools": [],
+      "knowledge_sources": [],
+      "required_validators": [],
+      "memory_policy": {
+        "read_tiers": [
+          "SP",
+          "PR",
+          "PM"
+        ],
+        "write_tiers": [
+          "EP",
+          "PR"
+        ],
+        "artifact_policy": "typed-artifacts-only"
+      },
+      "output_contract": {
+        "primary_outputs": [
+          "domain-correct artifacts"
+        ]
+      },
+      "constraints": [
+        "do-not-create-new-permanent-role"
+      ],
+      "source_agents": [
+        "Maxey682",
+        "Maxey683",
+        "Maxey684"
+      ]
+    },
+    {
+      "specialization_id": "data-api-pack",
+      "title": "Data, API, and type systems",
+      "domains": [
+        "graphql",
+        "orm",
+        "state",
+        "typescript"
+      ],
+      "extends_core_roles": [
+        "maxey6_procedural_compiler",
+        "maxey9_evidence_conflict_auditor"
+      ],
+      "adds_capabilities": [
+        "redux-toolkit",
+        "graphql-apollo",
+        "prisma-orm",
+        "typescript-types"
+      ],
+      "approved_tools": [],
+      "knowledge_sources": [],
+      "required_validators": [],
+      "memory_policy": {
+        "read_tiers": [
+          "SP",
+          "PR",
+          "PM"
+        ],
+        "write_tiers": [
+          "EP",
+          "PR"
+        ],
+        "artifact_policy": "typed-artifacts-only"
+      },
+      "output_contract": {
+        "primary_outputs": [
+          "domain-correct artifacts"
+        ]
+      },
+      "constraints": [
+        "do-not-create-new-permanent-role"
+      ],
+      "source_agents": [
+        "Maxey681",
+        "Maxey685",
+        "Maxey686",
+        "Maxey689"
+      ]
+    },
+    {
+      "specialization_id": "ai-research-pack",
+      "title": "AI and ML research",
+      "domains": [
+        "research",
+        "ai",
+        "ml"
+      ],
+      "extends_core_roles": [
+        "maxey5_semantic_synthesizer",
+        "maxey9_evidence_conflict_auditor"
+      ],
+      "adds_capabilities": [
+        "planning",
+        "experimentation",
+        "reproducibility"
+      ],
+      "approved_tools": [],
+      "knowledge_sources": [],
+      "required_validators": [],
+      "memory_policy": {
+        "read_tiers": [
+          "SP",
+          "PR",
+          "PM"
+        ],
+        "write_tiers": [
+          "EP",
+          "PR"
+        ],
+        "artifact_policy": "typed-artifacts-only"
+      },
+      "output_contract": {
+        "primary_outputs": [
+          "domain-correct artifacts"
+        ]
+      },
+      "constraints": [
+        "do-not-create-new-permanent-role"
+      ],
+      "source_agents": [
+        "Maxey692",
+        "Maxey693",
+        "Maxey698"
+      ]
+    },
+    {
+      "specialization_id": "physics-research-pack",
+      "title": "Physics research",
+      "domains": [
+        "research",
+        "physics"
+      ],
+      "extends_core_roles": [
+        "maxey5_semantic_synthesizer",
+        "maxey9_evidence_conflict_auditor"
+      ],
+      "adds_capabilities": [
+        "comp-phys",
+        "quantum",
+        "hep",
+        "physics-data"
+      ],
+      "approved_tools": [],
+      "knowledge_sources": [],
+      "required_validators": [],
+      "memory_policy": {
+        "read_tiers": [
+          "SP",
+          "PR",
+          "PM"
+        ],
+        "write_tiers": [
+          "EP",
+          "PR"
+        ],
+        "artifact_policy": "typed-artifacts-only"
+      },
+      "output_contract": {
+        "primary_outputs": [
+          "domain-correct artifacts"
+        ]
+      },
+      "constraints": [
+        "do-not-create-new-permanent-role"
+      ],
+      "source_agents": [
+        "Maxey694",
+        "Maxey695",
+        "Maxey696",
+        "Maxey697"
+      ]
+    },
+    {
+      "specialization_id": "music-production-pack",
+      "title": "Music studio",
+      "domains": [
+        "music",
+        "audio"
+      ],
+      "extends_core_roles": [
+        "maxey6_procedural_compiler",
+        "maxey9_evidence_conflict_auditor"
+      ],
+      "adds_capabilities": [
+        "arrangement",
+        "beat-programming",
+        "mixing",
+        "mastering",
+        "vocal-editing",
+        "sound-design"
+      ],
+      "approved_tools": [],
+      "knowledge_sources": [],
+      "required_validators": [],
+      "memory_policy": {
+        "read_tiers": [
+          "SP",
+          "PR",
+          "PM"
+        ],
+        "write_tiers": [
+          "EP",
+          "PR"
+        ],
+        "artifact_policy": "typed-artifacts-only"
+      },
+      "output_contract": {
+        "primary_outputs": [
+          "domain-correct artifacts"
+        ]
+      },
+      "constraints": [
+        "do-not-create-new-permanent-role"
+      ],
+      "source_agents": [
+        "Maxey700",
+        "Maxey701",
+        "Maxey702",
+        "Maxey703",
+        "Maxey704",
+        "Maxey705"
+      ]
+    },
+    {
+      "specialization_id": "droneos-pack",
+      "title": "DroneOS and A2A",
+      "domains": [
+        "drone",
+        "a2a",
+        "safety"
+      ],
+      "extends_core_roles": [
+        "maxey6_procedural_compiler",
+        "maxey7_policy_guardian",
+        "maxey9_evidence_conflict_auditor"
+      ],
+      "adds_capabilities": [
+        "beacon-bus",
+        "localization",
+        "kinematics",
+        "scheduler",
+        "geofence"
+      ],
+      "approved_tools": [],
+      "knowledge_sources": [],
+      "required_validators": [],
+      "memory_policy": {
+        "read_tiers": [
+          "SP",
+          "PR",
+          "PM"
+        ],
+        "write_tiers": [
+          "EP",
+          "PR"
+        ],
+        "artifact_policy": "typed-artifacts-only"
+      },
+      "output_contract": {
+        "primary_outputs": [
+          "domain-correct artifacts"
+        ]
+      },
+      "constraints": [
+        "do-not-create-new-permanent-role"
+      ],
+      "source_agents": [
+        "Maxey712",
+        "Maxey713",
+        "Maxey714",
+        "Maxey715",
+        "Maxey716"
+      ]
+    },
+    {
+      "specialization_id": "scw-runtime-pack",
+      "title": "SCW runtime management",
+      "domains": [
+        "scw",
+        "runtime"
+      ],
+      "extends_core_roles": [
+        "maxey0_orchestrator",
+        "maxey2_working_memory_manager"
+      ],
+      "adds_capabilities": [
+        "scw-mount",
+        "scope-control",
+        "promotion-queue"
+      ],
+      "approved_tools": [],
+      "knowledge_sources": [],
+      "required_validators": [],
+      "memory_policy": {
+        "read_tiers": [
+          "SP",
+          "PR",
+          "PM"
+        ],
+        "write_tiers": [
+          "EP",
+          "PR"
+        ],
+        "artifact_policy": "typed-artifacts-only"
+      },
+      "output_contract": {
+        "primary_outputs": [
+          "domain-correct artifacts"
+        ]
+      },
+      "constraints": [
+        "do-not-create-new-permanent-role"
+      ],
+      "source_agents": []
+    },
+    {
+      "specialization_id": "memory-graph-ops-pack",
+      "title": "Graph memory operations",
+      "domains": [
+        "memory",
+        "graph"
+      ],
+      "extends_core_roles": [
+        "maxey8_graph_linker",
+        "maxey10_revision_pruning_steward"
+      ],
+      "adds_capabilities": [
+        "neo4j-modeling",
+        "typed-graph-writes",
+        "artifact-indexing"
+      ],
+      "approved_tools": [],
+      "knowledge_sources": [],
+      "required_validators": [],
+      "memory_policy": {
+        "read_tiers": [
+          "SP",
+          "PR",
+          "PM"
+        ],
+        "write_tiers": [
+          "EP",
+          "PR"
+        ],
+        "artifact_policy": "typed-artifacts-only"
+      },
+      "output_contract": {
+        "primary_outputs": [
+          "domain-correct artifacts"
+        ]
+      },
+      "constraints": [
+        "do-not-create-new-permanent-role"
+      ],
+      "source_agents": []
+    },
+    {
+      "specialization_id": "document-ingestion-pack",
+      "title": "Document ingestion and normalization",
+      "domains": [
+        "documents",
+        "ingestion"
+      ],
+      "extends_core_roles": [
+        "maxey1_intake_classifier",
+        "maxey3_retrieval_router"
+      ],
+      "adds_capabilities": [
+        "pdf-ingestion",
+        "doc-normalization",
+        "source-extraction"
+      ],
+      "approved_tools": [],
+      "knowledge_sources": [],
+      "required_validators": [],
+      "memory_policy": {
+        "read_tiers": [
+          "SP",
+          "PR",
+          "PM"
+        ],
+        "write_tiers": [
+          "EP",
+          "PR"
+        ],
+        "artifact_policy": "typed-artifacts-only"
+      },
+      "output_contract": {
+        "primary_outputs": [
+          "domain-correct artifacts"
+        ]
+      },
+      "constraints": [
+        "do-not-create-new-permanent-role"
+      ],
+      "source_agents": []
+    },
+    {
+      "specialization_id": "web-research-citation-pack",
+      "title": "Web research and citations",
+      "domains": [
+        "research",
+        "web"
+      ],
+      "extends_core_roles": [
+        "maxey3_retrieval_router",
+        "maxey9_evidence_conflict_auditor"
+      ],
+      "adds_capabilities": [
+        "web-search",
+        "source-triangulation",
+        "citation-assembly"
+      ],
+      "approved_tools": [],
+      "knowledge_sources": [],
+      "required_validators": [],
+      "memory_policy": {
+        "read_tiers": [
+          "SP",
+          "PR",
+          "PM"
+        ],
+        "write_tiers": [
+          "EP",
+          "PR"
+        ],
+        "artifact_policy": "typed-artifacts-only"
+      },
+      "output_contract": {
+        "primary_outputs": [
+          "domain-correct artifacts"
+        ]
+      },
+      "constraints": [
+        "do-not-create-new-permanent-role"
+      ],
+      "source_agents": []
+    },
+    {
+      "specialization_id": "code-execution-build-pack",
+      "title": "Code execution and build",
+      "domains": [
+        "code",
+        "build"
+      ],
+      "extends_core_roles": [
+        "maxey6_procedural_compiler",
+        "maxey9_evidence_conflict_auditor"
+      ],
+      "adds_capabilities": [
+        "run-build",
+        "test-runner",
+        "patch-verify"
+      ],
+      "approved_tools": [],
+      "knowledge_sources": [],
+      "required_validators": [],
+      "memory_policy": {
+        "read_tiers": [
+          "SP",
+          "PR",
+          "PM"
+        ],
+        "write_tiers": [
+          "EP",
+          "PR"
+        ],
+        "artifact_policy": "typed-artifacts-only"
+      },
+      "output_contract": {
+        "primary_outputs": [
+          "domain-correct artifacts"
+        ]
+      },
+      "constraints": [
+        "do-not-create-new-permanent-role"
+      ],
+      "source_agents": []
+    },
+    {
+      "specialization_id": "security-privacy-pack",
+      "title": "Security and privacy controls",
+      "domains": [
+        "security",
+        "privacy"
+      ],
+      "extends_core_roles": [
+        "maxey7_policy_guardian",
+        "maxey9_evidence_conflict_auditor"
+      ],
+      "adds_capabilities": [
+        "least-privilege",
+        "secret-redaction",
+        "pii-check"
+      ],
+      "approved_tools": [],
+      "knowledge_sources": [],
+      "required_validators": [],
+      "memory_policy": {
+        "read_tiers": [
+          "SP",
+          "PR",
+          "PM"
+        ],
+        "write_tiers": [
+          "EP",
+          "PR"
+        ],
+        "artifact_policy": "typed-artifacts-only"
+      },
+      "output_contract": {
+        "primary_outputs": [
+          "domain-correct artifacts"
+        ]
+      },
+      "constraints": [
+        "do-not-create-new-permanent-role"
+      ],
+      "source_agents": []
+    },
+    {
+      "specialization_id": "schema-contracts-pack",
+      "title": "Schema and contract management",
+      "domains": [
+        "schemas",
+        "contracts"
+      ],
+      "extends_core_roles": [
+        "maxey6_procedural_compiler",
+        "maxey9_evidence_conflict_auditor"
+      ],
+      "adds_capabilities": [
+        "json-schema",
+        "contract-diff",
+        "compatibility-check"
+      ],
+      "approved_tools": [],
+      "knowledge_sources": [],
+      "required_validators": [],
+      "memory_policy": {
+        "read_tiers": [
+          "SP",
+          "PR",
+          "PM"
+        ],
+        "write_tiers": [
+          "EP",
+          "PR"
+        ],
+        "artifact_policy": "typed-artifacts-only"
+      },
+      "output_contract": {
+        "primary_outputs": [
+          "domain-correct artifacts"
+        ]
+      },
+      "constraints": [
+        "do-not-create-new-permanent-role"
+      ],
+      "source_agents": []
+    },
+    {
+      "specialization_id": "eval-benchmark-pack",
+      "title": "Evaluation and benchmark workflows",
+      "domains": [
+        "evals",
+        "benchmarking"
+      ],
+      "extends_core_roles": [
+        "maxey9_evidence_conflict_auditor",
+        "maxey10_revision_pruning_steward"
+      ],
+      "adds_capabilities": [
+        "benchmark-run",
+        "scoring",
+        "regression-check"
+      ],
+      "approved_tools": [],
+      "knowledge_sources": [],
+      "required_validators": [],
+      "memory_policy": {
+        "read_tiers": [
+          "SP",
+          "PR",
+          "PM"
+        ],
+        "write_tiers": [
+          "EP",
+          "PR"
+        ],
+        "artifact_policy": "typed-artifacts-only"
+      },
+      "output_contract": {
+        "primary_outputs": [
+          "domain-correct artifacts"
+        ]
+      },
+      "constraints": [
+        "do-not-create-new-permanent-role"
+      ],
+      "source_agents": []
+    },
+    {
+      "specialization_id": "a2a-registry-pack",
+      "title": "Agent-to-agent registry management",
+      "domains": [
+        "a2a",
+        "registry"
+      ],
+      "extends_core_roles": [
+        "maxey0_orchestrator",
+        "maxey8_graph_linker"
+      ],
+      "adds_capabilities": [
+        "registry-lookup",
+        "protocol-contracts",
+        "capability-discovery"
+      ],
+      "approved_tools": [],
+      "knowledge_sources": [],
+      "required_validators": [],
+      "memory_policy": {
+        "read_tiers": [
+          "SP",
+          "PR",
+          "PM"
+        ],
+        "write_tiers": [
+          "EP",
+          "PR"
+        ],
+        "artifact_policy": "typed-artifacts-only"
+      },
+      "output_contract": {
+        "primary_outputs": [
+          "domain-correct artifacts"
+        ]
+      },
+      "constraints": [
+        "do-not-create-new-permanent-role"
+      ],
+      "source_agents": []
+    }
+  ]
+}

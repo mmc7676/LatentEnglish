@@ -1,0 +1,54 @@
+{
+  "node_types": [
+    "Task",
+    "Episode",
+    "Concept",
+    "Procedure",
+    "Decision",
+    "Artifact",
+    "Policy",
+    "SCW",
+    "CoreRole",
+    "SpecializationPack",
+    "MCPServer",
+    "Verb",
+    "Layer",
+    "MemoryTier"
+  ],
+  "edge_types": [
+    "REQUIRES_CAPABILITY",
+    "EXTENDS_ROLE",
+    "MOUNTS_PACK",
+    "USES_MCP",
+    "RESULTED_IN",
+    "DERIVED_INTO",
+    "VALIDATED_BY",
+    "SUPERSEDES",
+    "RELATED_TO",
+    "IN_LAYER",
+    "PRIMARY_TIER",
+    "SECONDARY_TIER",
+    "PROMOTES_TO",
+    "SHARES_FUNCTION"
+  ],
+  "graph_native_verbs": [
+    "LINK_NODES",
+    "PROPAGATE",
+    "REWEIGHT",
+    "TRAVERSE",
+    "COLLAPSE_GRAPH",
+    "EXPAND_GRAPH",
+    "SIMULATE",
+    "RECONSTRUCT",
+    "MATERIALIZE",
+    "DERIVE_PATH"
+  ],
+  "semantic_rules": [
+    "Edges are typed and auditable.",
+    "Traversal never substitutes for validation.",
+    "Propagation must preserve provenance.",
+    "Graph collapse and expansion must be reversible.",
+    "Promotion edges name destination memory tiers explicitly."
+  ]
+}
+

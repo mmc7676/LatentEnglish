@@ -1,0 +1,15 @@
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+coverage.xml
+dist/
+build/
+*.pyc
+__pycache__/
+.venv/
+venv/
+.python/
+.tmp/
+pytest-cache-files-*/
+*.egg-info/

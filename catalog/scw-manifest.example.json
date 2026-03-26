@@ -1,0 +1,55 @@
+{
+  "scw_id": "scw-demo-001",
+  "task_id": "demo-build-maxey0-runtime",
+  "active_core_roles": [
+    "maxey0_orchestrator",
+    "maxey1_intake_classifier",
+    "maxey6_procedural_compiler",
+    "maxey9_evidence_conflict_auditor"
+  ],
+  "specialization_packs": [
+    "deployment-platform-pack",
+    "memory-graph-ops-pack"
+  ],
+  "mcp_bindings": [
+    "broker_mcp",
+    "tool_mcp",
+    "memory_mcp"
+  ],
+  "memory_scope": {
+    "read_tiers": [
+      "PM",
+      "PR"
+    ],
+    "write_tiers": [
+      "EP",
+      "PR"
+    ],
+    "artifact_classes": [
+      "schema",
+      "manifest",
+      "report"
+    ]
+  },
+  "validation_scope": [
+    "schema-validation",
+    "policy-compatibility"
+  ],
+  "artifact_scope": [
+    "json",
+    "markdown"
+  ],
+  "trace_policy": {
+    "capture_events": [
+      "activation",
+      "adaptation",
+      "validation",
+      "memory-write"
+    ],
+    "redact_private_reasoning": true
+  },
+  "promotion_queue": [
+    "episode-summary",
+    "procedure-contracts"
+  ]
+}

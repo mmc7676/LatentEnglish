@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/schemas/adaptation_plan.schema.json",
+  "title": "AdaptationPlan",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "adaptation_id",
+    "task_id",
+    "insufficiencies",
+    "overlay_bindings",
+    "ephemeral_roles",
+    "mcp_attachments",
+    "reroute_edges",
+    "fallback_policy"
+  ],
+  "properties": {
+    "adaptation_id": {
+      "type": "string"
+    },
+    "task_id": {
+      "type": "string"
+    },
+    "insufficiencies": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "overlay_bindings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "role_id",
+          "specialization_id"
+        ],
+        "properties": {
+          "role_id": {
+            "type": "string"
+          },
+          "specialization_id": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "ephemeral_roles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "role_id",
+          "purpose",
+          "capabilities"
+        ],
+        "properties": {
+          "role_id": {
+            "type": "string"
+          },
+          "purpose": {
+            "type": "string"
+          },
+          "capabilities": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "mcp_attachments": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "reroute_edges": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "fallback_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode",
+        "conditions"
+      ],
+      "properties": {
+        "mode": {
+          "type": "string"
+        },
+        "conditions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

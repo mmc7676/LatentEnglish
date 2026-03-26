@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/schemas/scw_manifest.schema.json",
+  "title": "SCWManifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "scw_id",
+    "task_id",
+    "active_core_roles",
+    "specialization_packs",
+    "mcp_bindings",
+    "memory_scope",
+    "validation_scope",
+    "artifact_scope",
+    "trace_policy",
+    "promotion_queue"
+  ],
+  "properties": {
+    "scw_id": {
+      "type": "string"
+    },
+    "task_id": {
+      "type": "string"
+    },
+    "active_core_roles": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "specialization_packs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "mcp_bindings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "memory_scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "read_tiers",
+        "write_tiers"
+      ],
+      "properties": {
+        "read_tiers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "write_tiers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "artifact_classes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "validation_scope": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "artifact_scope": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "trace_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "capture_events",
+        "redact_private_reasoning"
+      ],
+      "properties": {
+        "capture_events": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "redact_private_reasoning": {
+          "type": "boolean"
+        }
+      }
+    },
+    "promotion_queue": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

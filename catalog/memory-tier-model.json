@@ -1,0 +1,40 @@
+{
+  "tiers": [
+    {
+      "tier": "$sp",
+      "name": "scratchpad",
+      "function": "active working memory and transient staging",
+      "typical_verbs": ["FETCH", "LOAD", "TOKENIZE", "TRANSFORM"],
+      "promotion_targets": ["$ep", "$sm"]
+    },
+    {
+      "tier": "$ep",
+      "name": "episodic",
+      "function": "bounded traces, snapshots, and session records",
+      "typical_verbs": ["STREAM", "CAPTURE", "TRANSMIT"],
+      "promotion_targets": ["$sm", "$pr"]
+    },
+    {
+      "tier": "$sm",
+      "name": "semantic",
+      "function": "canonical concepts, typed meaning, and graph-linked knowledge",
+      "typical_verbs": ["PARSE", "NORMALIZE", "SYNTHESIZE", "LINK_NODES"],
+      "promotion_targets": ["$pr", "$pm"]
+    },
+    {
+      "tier": "$pr",
+      "name": "procedural",
+      "function": "repeatable workflows, route policies, and executable playbooks",
+      "typical_verbs": ["ROUTE", "COMMIT", "INDEX", "VERSION"],
+      "promotion_targets": ["$sp", "$pm"]
+    },
+    {
+      "tier": "$pm",
+      "name": "policy",
+      "function": "stable governance, constraints, and approval logic",
+      "typical_verbs": ["ASSERT", "AUDIT"],
+      "promotion_targets": []
+    }
+  ]
+}
+

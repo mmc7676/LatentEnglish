@@ -1,0 +1,39 @@
+{
+    "verb_count":  97,
+    "layer_count":  10,
+    "memory_tier_count":  5,
+    "layers":  [
+                   "Ingestion / Acquisition Layer",
+                   "Normalization / Structuring Layer",
+                   "Transformation / Derivation Layer",
+                   "Synthesis / Cognitive Layer",
+                   "Enrichment Layer",
+                   "State \u0026 Memory Layer",
+                   "Evaluation / Verification Layer",
+                   "Routing / Control Flow Layer",
+                   "Output / Delivery Layer",
+                   "Advanced Graph-native / Agentic-specific Layer"
+               ],
+    "primary_tier_distribution":  [
+                                      {
+                                          "tier":  "$ep",
+                                          "count":  17
+                                      },
+                                      {
+                                          "tier":  "$pm",
+                                          "count":  2
+                                      },
+                                      {
+                                          "tier":  "$pr",
+                                          "count":  5
+                                      },
+                                      {
+                                          "tier":  "$sm",
+                                          "count":  40
+                                      },
+                                      {
+                                          "tier":  "$sp",
+                                          "count":  33
+                                      }
+                                  ]
+}

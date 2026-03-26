@@ -1,0 +1,172 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/schemas/task_ir.schema.json",
+  "title": "TaskIR",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "task_id",
+    "objective",
+    "deliverables",
+    "constraints",
+    "quality_bar",
+    "domain_tags",
+    "subtasks",
+    "dependency_graph",
+    "required_capabilities",
+    "memory_reads",
+    "memory_writes",
+    "tool_needs",
+    "validation_gates",
+    "risk_conditions",
+    "fallback_conditions",
+    "completion_criteria"
+  ],
+  "properties": {
+    "task_id": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9._-]+$"
+    },
+    "objective": {
+      "type": "string",
+      "minLength": 1
+    },
+    "deliverables": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "constraints": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "quality_bar": {
+      "type": "string",
+      "minLength": 1
+    },
+    "domain_tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "subtasks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "subtask_id",
+          "title",
+          "completion_criteria",
+          "required_capabilities"
+        ],
+        "properties": {
+          "subtask_id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "completion_criteria": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          },
+          "required_capabilities": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          },
+          "depends_on": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "dependency_graph": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "from",
+          "to"
+        ],
+        "properties": {
+          "from": {
+            "type": "string"
+          },
+          "to": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "required_capabilities": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "memory_reads": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "memory_writes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "tool_needs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "validation_gates": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "risk_conditions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "fallback_conditions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "completion_criteria": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "request_id": "publish-latent-english-runtime",
+  "objective": "Publish the LatentEnglish operational ontology and Maxey0 runtime as a deterministic GitHub repository.",
+  "requested_verbs": [
+    "FETCH",
+    "PARSE",
+    "TRANSFORM",
+    "SYNTHESIZE",
+    "ENRICH",
+    "ROUTE",
+    "COMMIT",
+    "VERIFY",
+    "PUBLISH",
+    "LINK_NODES"
+  ],
+  "deliverables": [
+    "python-package",
+    "json-schemas",
+    "docs",
+    "ci-workflow"
+  ],
+  "constraints": [
+    "keep the 11 permanent core roles fixed",
+    "prefer specialization packs over permanent specialist roles"
+  ],
+  "quality_bar": "deterministic, typed, replayable, and GitHub-ready",
+  "domain_tags": [
+    "latent-english",
+    "maxey0",
+    "ontology"
+  ],
+  "memory_reads": [
+    "PM:architecture-rules",
+    "SM:operational-ontology"
+  ],
+  "memory_writes": [
+    "EP:execution-trace",
+    "SM:semantic-edge-network",
+    "PR:release-playbook",
+    "PM:publish-governance"
+  ],
+  "tool_needs": [
+    "schema-check",
+    "graph-memory",
+    "artifact-writer"
+  ],
+  "validation_gates": [
+    "schema-validation",
+    "graph-integrity",
+    "evidence-audit"
+  ],
+  "risk_conditions": [
+    "semantic-procedural-drift",
+    "untyped-semantic-edge"
+  ],
+  "fallback_conditions": [
+    "attach-specialization-pack",
+    "promote-to-ephemeral-role"
+  ],
+  "completion_criteria": [
+    "repository validates",
+    "execution bundle is replayable",
+    "publish artifacts are emitted"
+  ]
+}
+

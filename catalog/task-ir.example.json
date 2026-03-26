@@ -1,0 +1,87 @@
+{
+  "task_id": "demo-build-maxey0-runtime",
+  "objective": "Build a Maxey0-style five-layer agentic runtime in a repo.",
+  "deliverables": [
+    "schemas",
+    "pack catalog",
+    "SCW manifests",
+    "MCP manifests"
+  ],
+  "constraints": [
+    "11 permanent core roles stay fixed",
+    "specialists become packs"
+  ],
+  "quality_bar": "static-level stable and auditable",
+  "domain_tags": [
+    "agentic-runtime",
+    "codex-skill",
+    "graph-memory"
+  ],
+  "subtasks": [
+    {
+      "subtask_id": "s1",
+      "title": "Define permanent core",
+      "completion_criteria": [
+        "role catalog emitted"
+      ],
+      "required_capabilities": [
+        "decompose-task",
+        "classify-intent"
+      ]
+    },
+    {
+      "subtask_id": "s2",
+      "title": "Emit schemas and templates",
+      "completion_criteria": [
+        "all schemas validate"
+      ],
+      "required_capabilities": [
+        "derive-procedure",
+        "detect-conflict"
+      ],
+      "depends_on": [
+        "s1"
+      ]
+    }
+  ],
+  "dependency_graph": [
+    {
+      "from": "s1",
+      "to": "s2"
+    }
+  ],
+  "required_capabilities": [
+    "decompose-task",
+    "classify-intent",
+    "derive-procedure",
+    "detect-conflict"
+  ],
+  "memory_reads": [
+    "PM:architecture-rules",
+    "PR:core-contracts"
+  ],
+  "memory_writes": [
+    "PR:schemas",
+    "PR:templates",
+    "EP:run-summary"
+  ],
+  "tool_needs": [
+    "json-schema-validation",
+    "file-generation"
+  ],
+  "validation_gates": [
+    "schema-validation",
+    "policy-compatibility"
+  ],
+  "risk_conditions": [
+    "permanent-specialist-proliferation",
+    "missing-memory-acls"
+  ],
+  "fallback_conditions": [
+    "defer-specialization-to-packs"
+  ],
+  "completion_criteria": [
+    "all required artifacts emitted",
+    "templates validate"
+  ]
+}

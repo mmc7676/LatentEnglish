@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/schemas/memory_write.schema.json",
+  "title": "MemoryWrite",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "write_id",
+    "owner_role",
+    "tier",
+    "object_type",
+    "summary",
+    "links"
+  ],
+  "properties": {
+    "write_id": {
+      "type": "string"
+    },
+    "owner_role": {
+      "type": "string"
+    },
+    "tier": {
+      "type": "string",
+      "enum": [
+        "SP",
+        "EP",
+        "SM",
+        "PR",
+        "PM"
+      ]
+    },
+    "object_type": {
+      "type": "string"
+    },
+    "summary": {
+      "type": "string"
+    },
+    "links": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    }
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://latentenglish.dev/schemas/operational_ontology.schema.json",
+  "title": "OperationalOntology",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["ontology", "version", "memory_tiers", "layers", "verbs"],
+  "properties": {
+    "ontology": { "type": "string" },
+    "version": { "type": "string" },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["csv", "seed_bundle"],
+      "properties": {
+        "csv": { "type": "string" },
+        "seed_bundle": { "type": "string" }
+      }
+    },
+    "memory_tiers": {
+      "type": "array",
+      "items": { "type": "string", "enum": ["$sp", "$ep", "$sm", "$pr", "$pm"] }
+    },
+    "layers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "order"],
+        "properties": {
+          "name": { "type": "string" },
+          "order": { "type": "integer", "minimum": 1 }
+        }
+      }
+    },
+    "verbs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "verb",
+          "slug",
+          "layer",
+          "layer_order",
+          "definition",
+          "example",
+          "processing_band",
+          "primary_memory_tier",
+          "secondary_memory_tiers",
+          "semantic_function",
+          "default_promotion_route"
+        ],
+        "properties": {
+          "verb": { "type": "string" },
+          "slug": { "type": "string" },
+          "layer": { "type": "string" },
+          "layer_order": { "type": "integer", "minimum": 1 },
+          "definition": { "type": "string" },
+          "example": { "type": "string" },
+          "processing_band": { "type": "string" },
+          "primary_memory_tier": { "type": "string", "enum": ["$sp", "$ep", "$sm", "$pr", "$pm"] },
+          "secondary_memory_tiers": {
+            "type": "array",
+            "items": { "type": "string", "enum": ["$sp", "$ep", "$sm", "$pr", "$pm"] }
+          },
+          "semantic_function": { "type": "string" },
+          "default_promotion_route": { "type": "string" }
+        }
+      }
+    }
+  }
+}

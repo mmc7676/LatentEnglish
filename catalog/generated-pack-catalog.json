@@ -1,0 +1,242 @@
+{
+  "generated_from": [
+    "/mnt/data/maxey43.csv",
+    "/mnt/data/maxeys729.csv"
+  ],
+  "specialization_packs": [
+    {
+      "specialization_id": "ai-research-pack",
+      "source_agents": [
+        "Maxey692",
+        "Maxey693",
+        "Maxey698"
+      ]
+    },
+    {
+      "specialization_id": "alibaba-cloud-pack",
+      "source_agents": [
+        "Maxey656",
+        "Maxey657"
+      ]
+    },
+    {
+      "specialization_id": "aws-cloud-pack",
+      "source_agents": [
+        "Maxey647",
+        "Maxey648",
+        "Maxey649"
+      ]
+    },
+    {
+      "specialization_id": "azure-cloud-pack",
+      "source_agents": [
+        "Maxey3",
+        "Maxey4",
+        "Maxey5",
+        "Maxey650",
+        "Maxey651",
+        "Maxey652"
+      ]
+    },
+    {
+      "specialization_id": "build-tooling-pack",
+      "source_agents": [
+        "Maxey675",
+        "Maxey676"
+      ]
+    },
+    {
+      "specialization_id": "core-orchestration-pack",
+      "source_agents": [
+        "Maxey0",
+        "Maxey1",
+        "Maxey2"
+      ]
+    },
+    {
+      "specialization_id": "data-api-pack",
+      "source_agents": [
+        "Maxey681",
+        "Maxey685",
+        "Maxey686",
+        "Maxey689"
+      ]
+    },
+    {
+      "specialization_id": "deployment-platform-pack",
+      "source_agents": [
+        "Maxey640",
+        "Maxey641",
+        "Maxey642",
+        "Maxey643",
+        "Maxey644"
+      ]
+    },
+    {
+      "specialization_id": "droneos-pack",
+      "source_agents": [
+        "Maxey712",
+        "Maxey713",
+        "Maxey714",
+        "Maxey715",
+        "Maxey716"
+      ]
+    },
+    {
+      "specialization_id": "frontend-framework-pack",
+      "source_agents": [
+        "Maxey670",
+        "Maxey674",
+        "Maxey677",
+        "Maxey678",
+        "Maxey679"
+      ]
+    },
+    {
+      "specialization_id": "gcp-cloud-pack",
+      "source_agents": [
+        "Maxey653",
+        "Maxey654",
+        "Maxey655"
+      ]
+    },
+    {
+      "specialization_id": "js-runtime-backend-pack",
+      "source_agents": [
+        "Maxey672",
+        "Maxey673",
+        "Maxey687",
+        "Maxey688"
+      ]
+    },
+    {
+      "specialization_id": "latent-space-pack",
+      "source_agents": [
+        "Maxey13",
+        "Maxey14",
+        "Maxey15",
+        "Maxey16",
+        "Maxey17",
+        "Maxey18",
+        "Maxey19",
+        "Maxey21"
+      ]
+    },
+    {
+      "specialization_id": "llm-architecture-pack",
+      "source_agents": [
+        "Maxey10",
+        "Maxey11",
+        "Maxey12",
+        "Maxey20",
+        "Maxey22",
+        "Maxey23",
+        "Maxey25",
+        "Maxey27",
+        "Maxey28",
+        "Maxey35",
+        "Maxey36",
+        "Maxey39",
+        "Maxey40",
+        "Maxey6",
+        "Maxey7",
+        "Maxey8"
+      ]
+    },
+    {
+      "specialization_id": "multimodal-generation-pack",
+      "source_agents": [
+        "Maxey42"
+      ]
+    },
+    {
+      "specialization_id": "music-production-pack",
+      "source_agents": [
+        "Maxey700",
+        "Maxey701",
+        "Maxey702",
+        "Maxey703",
+        "Maxey704",
+        "Maxey705"
+      ]
+    },
+    {
+      "specialization_id": "ops-governance-pack",
+      "source_agents": [
+        "Maxey720",
+        "Maxey721"
+      ]
+    },
+    {
+      "specialization_id": "oracle-cloud-pack",
+      "source_agents": [
+        "Maxey658",
+        "Maxey659"
+      ]
+    },
+    {
+      "specialization_id": "physics-research-pack",
+      "source_agents": [
+        "Maxey694",
+        "Maxey695",
+        "Maxey696",
+        "Maxey697"
+      ]
+    },
+    {
+      "specialization_id": "prompt-and-reward-pack",
+      "source_agents": [
+        "Maxey24"
+      ]
+    },
+    {
+      "specialization_id": "speech-voice-pack",
+      "source_agents": [
+        "Maxey43"
+      ]
+    },
+    {
+      "specialization_id": "testing-pack",
+      "source_agents": [
+        "Maxey682",
+        "Maxey683",
+        "Maxey684"
+      ]
+    },
+    {
+      "specialization_id": "text-nlp-pack",
+      "source_agents": [
+        "Maxey26",
+        "Maxey29",
+        "Maxey30",
+        "Maxey31",
+        "Maxey32",
+        "Maxey33",
+        "Maxey34",
+        "Maxey41",
+        "Maxey9"
+      ]
+    },
+    {
+      "specialization_id": "time-and-observability-pack",
+      "source_agents": [
+        "Maxey690",
+        "Maxey691"
+      ]
+    },
+    {
+      "specialization_id": "transfer-learning-pack",
+      "source_agents": [
+        "Maxey37",
+        "Maxey38"
+      ]
+    },
+    {
+      "specialization_id": "visualization-pack",
+      "source_agents": [
+        "Maxey671",
+        "Maxey680"
+      ]
+    }
+  ]
+}

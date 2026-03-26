@@ -1,0 +1,235 @@
+{
+  "core_roles": [
+    {
+      "role_id": "maxey0_orchestrator",
+      "purpose": "turn-level control and final synthesis",
+      "capabilities": [
+        "decompose-task",
+        "schedule-work",
+        "check-completion",
+        "synthesize-output"
+      ],
+      "memory_tiers": [
+        "SP",
+        "EP"
+      ],
+      "inputs": [
+        "TaskIR",
+        "ActivationPlan",
+        "AdaptationPlan"
+      ],
+      "outputs": [
+        "final_result",
+        "execution_trace"
+      ]
+    },
+    {
+      "role_id": "maxey1_intake_classifier",
+      "purpose": "normalize requests and extract hard constraints",
+      "capabilities": [
+        "classify-intent",
+        "extract-constraints",
+        "label-query-class"
+      ],
+      "memory_tiers": [
+        "SP"
+      ],
+      "inputs": [
+        "raw_task"
+      ],
+      "outputs": [
+        "normalized_request",
+        "task_envelope"
+      ]
+    },
+    {
+      "role_id": "maxey2_working_memory_manager",
+      "purpose": "maintain active runtime state",
+      "capabilities": [
+        "track-open-loops",
+        "enforce-context-budget",
+        "retain-active-state"
+      ],
+      "memory_tiers": [
+        "SP"
+      ],
+      "inputs": [
+        "task_envelope",
+        "retrieval_results"
+      ],
+      "outputs": [
+        "active_state",
+        "open_loops"
+      ]
+    },
+    {
+      "role_id": "maxey3_retrieval_router",
+      "purpose": "choose retrieval paths and rank evidence candidates",
+      "capabilities": [
+        "select-memory-tier",
+        "rank-evidence",
+        "minimize-recall"
+      ],
+      "memory_tiers": [
+        "SP",
+        "SM",
+        "PR",
+        "PM"
+      ],
+      "inputs": [
+        "TaskIR",
+        "active_state"
+      ],
+      "outputs": [
+        "retrieval_plan",
+        "retrieval_results"
+      ]
+    },
+    {
+      "role_id": "maxey4_episodic_encoder",
+      "purpose": "close bounded runs into episodes",
+      "capabilities": [
+        "summarize-run",
+        "close-episode",
+        "propose-promotions"
+      ],
+      "memory_tiers": [
+        "EP"
+      ],
+      "inputs": [
+        "execution_trace"
+      ],
+      "outputs": [
+        "episode_summary",
+        "promotion_candidates"
+      ]
+    },
+    {
+      "role_id": "maxey5_semantic_synthesizer",
+      "purpose": "derive reusable concepts and facts",
+      "capabilities": [
+        "canonicalize-knowledge",
+        "merge-duplicates",
+        "attach-confidence"
+      ],
+      "memory_tiers": [
+        "SM",
+        "PR"
+      ],
+      "inputs": [
+        "episode_summary",
+        "evidence"
+      ],
+      "outputs": [
+        "concept_nodes",
+        "fact_statements"
+      ]
+    },
+    {
+      "role_id": "maxey6_procedural_compiler",
+      "purpose": "compile repeatable workflows and playbooks",
+      "capabilities": [
+        "derive-procedure",
+        "encode-branching",
+        "emit-playbook"
+      ],
+      "memory_tiers": [
+        "SM",
+        "PR"
+      ],
+      "inputs": [
+        "episode_summary",
+        "task_patterns"
+      ],
+      "outputs": [
+        "procedure_nodes",
+        "playbooks"
+      ]
+    },
+    {
+      "role_id": "maxey7_policy_guardian",
+      "purpose": "enforce policy and stable constraints",
+      "capabilities": [
+        "check-policy",
+        "resolve-conflicts",
+        "approve-writes"
+      ],
+      "memory_tiers": [
+        "PM",
+        "PR"
+      ],
+      "inputs": [
+        "TaskIR",
+        "ActivationPlan",
+        "AdaptationPlan"
+      ],
+      "outputs": [
+        "policy_decisions",
+        "acl_decisions"
+      ]
+    },
+    {
+      "role_id": "maxey8_graph_linker",
+      "purpose": "maintain typed relations across memory objects",
+      "capabilities": [
+        "create-edges",
+        "enforce-graph-integrity",
+        "infer-relations"
+      ],
+      "memory_tiers": [
+        "PR"
+      ],
+      "inputs": [
+        "concept_nodes",
+        "procedure_nodes",
+        "artifact_refs"
+      ],
+      "outputs": [
+        "graph_edges"
+      ]
+    },
+    {
+      "role_id": "maxey9_evidence_conflict_auditor",
+      "purpose": "grade evidence and detect contradictions",
+      "capabilities": [
+        "detect-conflict",
+        "score-confidence",
+        "flag-stale-claims"
+      ],
+      "memory_tiers": [
+        "SP",
+        "SM"
+      ],
+      "inputs": [
+        "retrieval_results",
+        "draft_outputs"
+      ],
+      "outputs": [
+        "audit_findings",
+        "confidence_scores"
+      ]
+    },
+    {
+      "role_id": "maxey10_revision_pruning_steward",
+      "purpose": "merge, archive, supersede, and prune",
+      "capabilities": [
+        "merge-duplicates",
+        "archive-low-value",
+        "mark-superseded"
+      ],
+      "memory_tiers": [
+        "SM",
+        "PR",
+        "PM"
+      ],
+      "inputs": [
+        "promotion_candidates",
+        "graph_edges"
+      ],
+      "outputs": [
+        "revision_actions",
+        "canonical_forms"
+      ]
+    }
+  ]
+}

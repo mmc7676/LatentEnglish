@@ -1,0 +1,31 @@
+{
+  "control_flow_verbs": [
+    "ROUTE",
+    "BRANCH",
+    "FORK",
+    "MERGE_PATHS",
+    "ITERATE",
+    "RETRY",
+    "HALT",
+    "DEFER",
+    "PRIORITIZE",
+    "QUEUE"
+  ],
+  "evaluation_verbs": [
+    "VERIFY",
+    "ASSERT",
+    "TEST",
+    "SCORE",
+    "RANK",
+    "COMPARE",
+    "AUDIT",
+    "TRACE"
+  ],
+  "invariants": [
+    "TaskIR is the only valid input to binding and routing.",
+    "Specialization packs are preferred over permanent specialist roles.",
+    "Validation ownership is explicit.",
+    "All adaptations are auditable and reversible."
+  ]
+}
+

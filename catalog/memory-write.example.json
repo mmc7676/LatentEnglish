@@ -1,0 +1,15 @@
+{
+  "write_id": "mw-demo-001",
+  "owner_role": "maxey4_episodic_encoder",
+  "tier": "EP",
+  "object_type": "Episode",
+  "summary": "Closed runtime build session",
+  "links": [
+    "scw-demo-001",
+    "demo-build-maxey0-runtime"
+  ],
+  "evidence": [
+    "execution-trace"
+  ],
+  "confidence": 0.94
+}

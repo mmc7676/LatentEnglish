@@ -1,0 +1,1553 @@
+{
+    "ontology":  "latent-english-operational-ontology",
+    "version":  "2026-03-25",
+    "source":  {
+                   "csv":  "data/raw/agentic_workflow_verbs_external_5tier.csv",
+                   "seed_bundle":  "data/raw/maxey0-five-layer-architecture.zip"
+               },
+    "memory_tiers":  [
+                         "$sp",
+                         "$ep",
+                         "$sm",
+                         "$pr",
+                         "$pm"
+                     ],
+    "layers":  [
+                   {
+                       "name":  "Ingestion / Acquisition Layer",
+                       "order":  1
+                   },
+                   {
+                       "name":  "Normalization / Structuring Layer",
+                       "order":  2
+                   },
+                   {
+                       "name":  "Transformation / Derivation Layer",
+                       "order":  3
+                   },
+                   {
+                       "name":  "Synthesis / Cognitive Layer",
+                       "order":  4
+                   },
+                   {
+                       "name":  "Enrichment Layer",
+                       "order":  5
+                   },
+                   {
+                       "name":  "State \u0026 Memory Layer",
+                       "order":  6
+                   },
+                   {
+                       "name":  "Evaluation / Verification Layer",
+                       "order":  7
+                   },
+                   {
+                       "name":  "Routing / Control Flow Layer",
+                       "order":  8
+                   },
+                   {
+                       "name":  "Output / Delivery Layer",
+                       "order":  9
+                   },
+                   {
+                       "name":  "Advanced Graph-native / Agentic-specific Layer",
+                       "order":  10
+                   }
+               ],
+    "verbs":  [
+                  {
+                      "verb":  "FETCH",
+                      "slug":  "fetch",
+                      "layer":  "Ingestion / Acquisition Layer",
+                      "layer_order":  1,
+                      "definition":  "Pull data from an external source into the system boundary.",
+                      "example":  "FETCH all pages under URL_A into SCW2.",
+                      "processing_band":  "Scratchpad / Working",
+                      "primary_memory_tier":  "$sp",
+                      "secondary_memory_tiers":  [
+                                                     "$ep",
+                                                     "$sm"
+                                                 ],
+                      "semantic_function":  "ingest-or-stage",
+                      "default_promotion_route":  "$sp-\u003e$ep-\u003e$sm"
+                  },
+                  {
+                      "verb":  "RETRIEVE",
+                      "slug":  "retrieve",
+                      "layer":  "Ingestion / Acquisition Layer",
+                      "layer_order":  1,
+                      "definition":  "Query an indexed or searchable store/service and return matching data.",
+                      "example":  "RETRIEVE prior notes on A from $pr into SCW2.",
+                      "processing_band":  "Semantic / Concept",
+                      "primary_memory_tier":  "$sm",
+                      "secondary_memory_tiers":  [
+                                                     "$pr",
+                                                     "$sp"
+                                                 ],
+                      "semantic_function":  "retrieve-by-semantic-index",
+                      "default_promotion_route":  "$pr/$sm-\u003e$sp"
+                  },
+                  {
+                      "verb":  "SCRAPE",
+                      "slug":  "scrape",
+                      "layer":  "Ingestion / Acquisition Layer",
+                      "layer_order":  1,
+                      "definition":  "Extract data from unstructured surfaces (HTML/UI) into structured captures.",
+                      "example":  "SCRAPE the table from URL_B and store raw_html in SCW2.",
+                      "processing_band":  "Scratchpad / Working",
+                      "primary_memory_tier":  "$sp",
+                      "secondary_memory_tiers":  [
+                                                     "$ep",
+                                                     "$sm"
+                                                 ],
+                      "semantic_function":  "ingest-or-stage",
+                      "default_promotion_route":  "$sp-\u003e$ep-\u003e$sm"
+                  },
+                  {
+                      "verb":  "IMPORT",
+                      "slug":  "import",
+                      "layer":  "Ingestion / Acquisition Layer",
+                      "layer_order":  1,
+                      "definition":  "Ingest structured data using a known format/schema (CSV/JSON/DB dump).",
+                      "example":  "IMPORT roy_entities.csv into Neo4j staging in SCW26.",
+                      "processing_band":  "Scratchpad / Working",
+                      "primary_memory_tier":  "$sp",
+                      "secondary_memory_tiers":  [
+                                                     "$ep",
+                                                     "$sm"
+                                                 ],
+                      "semantic_function":  "ingest-or-stage",
+                      "default_promotion_route":  "$sp-\u003e$ep-\u003e$sm"
+                  },
+                  {
+                      "verb":  "LOAD",
+                      "slug":  "load",
+                      "layer":  "Ingestion / Acquisition Layer",
+                      "layer_order":  1,
+                      "definition":  "Bring previously stored data into active runtime memory for processing.",
+                      "example":  "LOAD sum_a from $ep into SCW2 scratchpad.",
+                      "processing_band":  "Scratchpad / Working",
+                      "primary_memory_tier":  "$sp",
+                      "secondary_memory_tiers":  [
+                                                     "$ep",
+                                                     "$pr"
+                                                 ],
+                      "semantic_function":  "hydrate-active-context",
+                      "default_promotion_route":  "$ep/$pr-\u003e$sp"
+                  },
+                  {
+                      "verb":  "STREAM",
+                      "slug":  "stream",
+                      "layer":  "Ingestion / Acquisition Layer",
+                      "layer_order":  1,
+                      "definition":  "Continuously ingest data as a time-ordered stream.",
+                      "example":  "STREAM new events from tool logs into SCW0 telemetry.",
+                      "processing_band":  "Episodic / Trace",
+                      "primary_memory_tier":  "$ep",
+                      "secondary_memory_tiers":  [
+                                                     "$sp",
+                                                     "$sm"
+                                                 ],
+                      "semantic_function":  "append-event-stream",
+                      "default_promotion_route":  "$sp-\u003e$ep"
+                  },
+                  {
+                      "verb":  "SUBSCRIBE",
+                      "slug":  "subscribe",
+                      "layer":  "Ingestion / Acquisition Layer",
+                      "layer_order":  1,
+                      "definition":  "Register to receive updates/events from a source.",
+                      "example":  "SUBSCRIBE to repo_webhooks for build status updates.",
+                      "processing_band":  "Episodic / Trace",
+                      "primary_memory_tier":  "$ep",
+                      "secondary_memory_tiers":  [
+                                                     "$sp"
+                                                 ],
+                      "semantic_function":  "register-event-source",
+                      "default_promotion_route":  "$ep"
+                  },
+                  {
+                      "verb":  "COLLECT",
+                      "slug":  "collect",
+                      "layer":  "Ingestion / Acquisition Layer",
+                      "layer_order":  1,
+                      "definition":  "Gather data from multiple endpoints into a single collection.",
+                      "example":  "COLLECT A, B, and C artifacts into a single bundle.",
+                      "processing_band":  "Scratchpad / Working",
+                      "primary_memory_tier":  "$sp",
+                      "secondary_memory_tiers":  [
+                                                     "$ep",
+                                                     "$sm"
+                                                 ],
+                      "semantic_function":  "ingest-or-stage",
+                      "default_promotion_route":  "$sp-\u003e$ep-\u003e$sm"
+                  },
+                  {
+                      "verb":  "CAPTURE",
+                      "slug":  "capture",
+                      "layer":  "Ingestion / Acquisition Layer",
+                      "layer_order":  1,
+                      "definition":  "Take an immutable snapshot of data/state at a specific time.",
+                      "example":  "CAPTURE the current SCW29 transcript as snapshot_v1.",
+                      "processing_band":  "Episodic / Trace",
+                      "primary_memory_tier":  "$ep",
+                      "secondary_memory_tiers":  [
+                                                     "$sp"
+                                                 ],
+                      "semantic_function":  "snapshot-trace",
+                      "default_promotion_route":  "$sp-\u003e$ep"
+                  },
+                  {
+                      "verb":  "PARSE",
+                      "slug":  "parse",
+                      "layer":  "Normalization / Structuring Layer",
+                      "layer_order":  2,
+                      "definition":  "Convert raw bytes/text into structured fields (AST/JSON/records).",
+                      "example":  "PARSE raw_html into structured records for S_A.",
+                      "processing_band":  "Semantic / Concept",
+                      "primary_memory_tier":  "$sm",
+                      "secondary_memory_tiers":  [
+                                                     "$sp",
+                                                     "$pr"
+                                                 ],
+                      "semantic_function":  "normalize-or-canonicalize",
+                      "default_promotion_route":  "$sp-\u003e$sm-\u003e$pr"
+                  },
+                  {
+                      "verb":  "TOKENIZE",
+                      "slug":  "tokenize",
+                      "layer":  "Normalization / Structuring Layer",
+                      "layer_order":  2,
+                      "definition":  "Split text/content into atomic units for downstream processing.",
+                      "example":  "TOKENIZE doc_A into sentences before summarizing.",
+                      "processing_band":  "Scratchpad / Working",
+                      "primary_memory_tier":  "$sp",
+                      "secondary_memory_tiers":  [
+                                                     "$sm"
+                                                 ],
+                      "semantic_function":  "prepare-representation",
+                      "default_promotion_route":  "$sp-\u003e$sm"
+                  },
+                  {
+                      "verb":  "NORMALIZE",
+                      "slug":  "normalize",
+                      "layer":  "Normalization / Structuring Layer",
+                      "layer_order":  2,
+                      "definition":  "Standardize formats, units, casing, and schema conventions.",
+                      "example":  "NORMALIZE all dates to ISO-8601 in S_AB.",
+                      "processing_band":  "Semantic / Concept",
+                      "primary_memory_tier":  "$sm",
+                      "secondary_memory_tiers":  [
+                                                     "$sp",
+                                                     "$pr"
+                                                 ],
+                      "semantic_function":  "normalize-or-canonicalize",
+                      "default_promotion_route":  "$sp-\u003e$sm-\u003e$pr"
+                  },
+                  {
+                      "verb":  "CANONICALIZE",
+                      "slug":  "canonicalize",
+                      "layer":  "Normalization / Structuring Layer",
+                      "layer_order":  2,
+                      "definition":  "Rewrite data into a single canonical representation to eliminate variants.",
+                      "example":  "CANONICALIZE entity names so \u0027NYC\u0027 == \u0027New York City\u0027.",
+                      "processing_band":  "Semantic / Concept",
+                      "primary_memory_tier":  "$sm",
+                      "secondary_memory_tiers":  [
+                                                     "$sp",
+                                                     "$pr"
+                                                 ],
+                      "semantic_function":  "normalize-or-canonicalize",
+                      "default_promotion_route":  "$sp-\u003e$sm-\u003e$pr"
+                  },
+                  {
+                      "verb":  "SCHEMA_MAP",
+                      "slug":  "schema_map",
+                      "layer":  "Normalization / Structuring Layer",
+                      "layer_order":  2,
+                      "definition":  "Map source fields to a target schema with defined semantics.",
+                      "example":  "SCHEMA_MAP source.person_name → node.name in $ROY.",
+                      "processing_band":  "Semantic / Concept",
+                      "primary_memory_tier":  "$sm",
+                      "secondary_memory_tiers":  [
+                                                     "$sp",
+                                                     "$pr"
+                                                 ],
+                      "semantic_function":  "normalize-or-canonicalize",
+                      "default_promotion_route":  "$sp-\u003e$sm-\u003e$pr"
+                  },
+                  {
+                      "verb":  "CAST",
+                      "slug":  "cast",
+                      "layer":  "Normalization / Structuring Layer",
+                      "layer_order":  2,
+                      "definition":  "Change data types without changing semantics (string→int, etc.).",
+                      "example":  "CAST \u002742\u0027 to int for field retries_count.",
+                      "processing_band":  "Scratchpad / Working",
+                      "primary_memory_tier":  "$sp",
+                      "secondary_memory_tiers":  [
+                                                     "$sm"
+                                                 ],
+                      "semantic_function":  "coerce-representation",
+                      "default_promotion_route":  "$sp-\u003e$sm"
+                  },
+                  {
+                      "verb":  "ALIGN",
+                      "slug":  "align",
+                      "layer":  "Normalization / Structuring Layer",
+                      "layer_order":  2,
+                      "definition":  "Reconcile multiple schemas/ontologies into a shared coordinate system.",
+                      "example":  "ALIGN A_schema and B_schema into unified_schema_v2.",
+                      "processing_band":  "Semantic / Concept",
+                      "primary_memory_tier":  "$sm",
+                      "secondary_memory_tiers":  [
+                                                     "$sp",
+                                                     "$pr"
+                                                 ],
+                      "semantic_function":  "normalize-or-canonicalize",
+                      "default_promotion_route":  "$sp-\u003e$sm-\u003e$pr"
+                  },
+                  {
+                      "verb":  "VALIDATE",
+                      "slug":  "validate",
+                      "layer":  "Normalization / Structuring Layer",
+                      "layer_order":  2,
+                      "definition":  "Check data against schema constraints (types, required fields, ranges).",
+                      "example":  "VALIDATE S_A against schema_v1 before JOIN.",
+                      "processing_band":  "Semantic / Concept",
+                      "primary_memory_tier":  "$sm",
+                      "secondary_memory_tiers":  [
+                                                     "$ep"
+                                                 ],
+                      "semantic_function":  "schema-and-concept-check",
+                      "default_promotion_route":  "$sp-\u003e$sm"
+                  },
+                  {
+                      "verb":  "SANITIZE",
+                      "slug":  "sanitize",
+                      "layer":  "Normalization / Structuring Layer",
+                      "layer_order":  2,
+                      "definition":  "Remove or correct malformed, unsafe, or noisy elements.",
+                      "example":  "SANITIZE user_input to remove control chars before PARSE.",
+                      "processing_band":  "Scratchpad / Working",
+                      "primary_memory_tier":  "$sp",
+                      "secondary_memory_tiers":  [
+                                                     "$sm",
+                                                     "$pm"
+                                                 ],
+                      "semantic_function":  "clean-before-promotion",
+                      "default_promotion_route":  "$sp-\u003e$sm"
+                  },
+                  {
+                      "verb":  "TRANSFORM",
+                      "slug":  "transform",
+                      "layer":  "Transformation / Derivation Layer",
+                      "layer_order":  3,
+                      "definition":  "Apply a deterministic function to reshape or compute derived data.",
+                      "example":  "TRANSFORM raw_events into daily_metrics.",
+                      "processing_band":  "Scratchpad / Working",
+                      "primary_memory_tier":  "$sp",
+                      "secondary_memory_tiers":  [
+                                                     "$sm"
+                                                 ],
+                      "semantic_function":  "derive-in-context",
+                      "default_promotion_route":  "$sp-\u003e$sm"
+                  },
+                  {
+                      "verb":  "PROJECT",
+                      "slug":  "project",
+                      "layer":  "Transformation / Derivation Layer",
+                      "layer_order":  3,
+                      "definition":  "Select a subset of fields/columns from a dataset.",
+                      "example":  "PROJECT only {id,title,url} from S_A.",
+                      "processing_band":  "Scratchpad / Working",
+                      "primary_memory_tier":  "$sp",
+                      "secondary_memory_tiers":  [
+                                                     "$sm"
+                                                 ],
+                      "semantic_function":  "derive-in-context",
+                      "default_promotion_route":  "$sp-\u003e$sm"
+                  },
+                  {
+                      "verb":  "FILTER",
+                      "slug":  "filter",
+                      "layer":  "Transformation / Derivation Layer",
+                      "layer_order":  3,
+                      "definition":  "Select a subset of records that satisfy a predicate.",
+                      "example":  "FILTER S_A where confidence \u003e= 0.8.",
+                      "processing_band":  "Scratchpad / Working",
+                      "primary_memory_tier":  "$sp",
+                      "secondary_memory_tiers":  [
+                                                     "$sm"
+                                                 ],
+                      "semantic_function":  "derive-in-context",
+                      "default_promotion_route":  "$sp-\u003e$sm"
+                  },
+                  {
+                      "verb":  "SORT",
+                      "slug":  "sort",
+                      "layer":  "Transformation / Derivation Layer",
+                      "layer_order":  3,
+                      "definition":  "Order records by one or more keys.",
+                      "example":  "SORT entities by pagerank desc.",
+                      "processing_band":  "Scratchpad / Working",
+                      "primary_memory_tier":  "$sp",
+                      "secondary_memory_tiers":  [
+                                                     "$sm"
+                                                 ],
+                      "semantic_function":  "derive-in-context",
+                      "default_promotion_route":  "$sp-\u003e$sm"
+                  },
+                  {
+                      "verb":  "GROUP",
+                      "slug":  "group",
+                      "layer":  "Transformation / Derivation Layer",
+                      "layer_order":  3,
+                      "definition":  "Partition records by key(s) into groups for aggregation.",
+                      "example":  "GROUP tool_calls by tool_name.",
+                      "processing_band":  "Scratchpad / Working",
+                      "primary_memory_tier":  "$sp",
+                      "secondary_memory_tiers":  [
+                                                     "$sm"
+                                                 ],
+                      "semantic_function":  "derive-in-context",
+                      "default_promotion_route":  "$sp-\u003e$sm"
+                  },
+                  {
+                      "verb":  "AGGREGATE",
+                      "slug":  "aggregate",
+                      "layer":  "Transformation / Derivation Layer",
+                      "layer_order":  3,
+                      "definition":  "Compute summary statistics over groups or whole dataset.",
+                      "example":  "AGGREGATE counts per entity_type.",
+                      "processing_band":  "Scratchpad / Working",
+                      "primary_memory_tier":  "$sp",
+                      "secondary_memory_tiers":  [
+                                                     "$sm"
+                                                 ],
+                      "semantic_function":  "derive-in-context",
+                      "default_promotion_route":  "$sp-\u003e$sm"
+                  },
+                  {
+                      "verb":  "REDUCE",
+                      "slug":  "reduce",
+                      "layer":  "Transformation / Derivation Layer",
+                      "layer_order":  3,
+                      "definition":  "Collapse data into a smaller representation via folding/reduction.",
+                      "example":  "REDUCE token_list into a single checksum.",
+                      "processing_band":  "Scratchpad / Working",
+                      "primary_memory_tier":  "$sp",
+                      "secondary_memory_tiers":  [
+                                                     "$sm"
+                                                 ],
+                      "semantic_function":  "derive-in-context",
+                      "default_promotion_route":  "$sp-\u003e$sm"
+                  },
+                  {
+                      "verb":  "EXPAND",
+                      "slug":  "expand",
+                      "layer":  "Transformation / Derivation Layer",
+                      "layer_order":  3,
+                      "definition":  "Explode composite fields or denormalize into multiple records.",
+                      "example":  "EXPAND multi_tag field into one row per tag.",
+                      "processing_band":  "Scratchpad / Working",
+                      "primary_memory_tier":  "$sp",
+                      "secondary_memory_tiers":  [
+                                                     "$sm"
+                                                 ],
+                      "semantic_function":  "derive-in-context",
+                      "default_promotion_route":  "$sp-\u003e$sm"
+                  },
+                  {
+                      "verb":  "FLATTEN",
+                      "slug":  "flatten",
+                      "layer":  "Transformation / Derivation Layer",
+                      "layer_order":  3,
+                      "definition":  "Convert nested structures into a flat representation.",
+                      "example":  "FLATTEN nested JSON paths into columns.",
+                      "processing_band":  "Scratchpad / Working",
+                      "primary_memory_tier":  "$sp",
+                      "secondary_memory_tiers":  [
+                                                     "$sm"
+                                                 ],
+                      "semantic_function":  "derive-in-context",
+                      "default_promotion_route":  "$sp-\u003e$sm"
+                  },
+                  {
+                      "verb":  "MERGE",
+                      "slug":  "merge",
+                      "layer":  "Transformation / Derivation Layer",
+                      "layer_order":  3,
+                      "definition":  "Combine datasets by concatenation/union while retaining provenance.",
+                      "example":  "MERGE S_A and S_B into S_AB (union).",
+                      "processing_band":  "Semantic / Concept",
+                      "primary_memory_tier":  "$sm",
+                      "secondary_memory_tiers":  [
+                                                     "$sp",
+                                                     "$pr"
+                                                 ],
+                      "semantic_function":  "merge-entities-or-facts",
+                      "default_promotion_route":  "$sp-\u003e$sm-\u003e$pr"
+                  },
+                  {
+                      "verb":  "JOIN",
+                      "slug":  "join",
+                      "layer":  "Transformation / Derivation Layer",
+                      "layer_order":  3,
+                      "definition":  "Combine datasets by key-based relational alignment.",
+                      "example":  "JOIN entities with attributes on entity_id.",
+                      "processing_band":  "Semantic / Concept",
+                      "primary_memory_tier":  "$sm",
+                      "secondary_memory_tiers":  [
+                                                     "$sp"
+                                                 ],
+                      "semantic_function":  "join-meaningful-structures",
+                      "default_promotion_route":  "$sp-\u003e$sm"
+                  },
+                  {
+                      "verb":  "INTERSECT",
+                      "slug":  "intersect",
+                      "layer":  "Transformation / Derivation Layer",
+                      "layer_order":  3,
+                      "definition":  "Compute the overlap between two sets/collections.",
+                      "example":  "INTERSECT doc_A_links with doc_B_links.",
+                      "processing_band":  "Semantic / Concept",
+                      "primary_memory_tier":  "$sm",
+                      "secondary_memory_tiers":  [
+                                                     "$sp"
+                                                 ],
+                      "semantic_function":  "compute-shared-concepts",
+                      "default_promotion_route":  "$sp-\u003e$sm"
+                  },
+                  {
+                      "verb":  "DIFF",
+                      "slug":  "diff",
+                      "layer":  "Transformation / Derivation Layer",
+                      "layer_order":  3,
+                      "definition":  "Compute changes between two versions/states.",
+                      "example":  "DIFF snapshot_v1 vs snapshot_v2 to get delta.",
+                      "processing_band":  "Semantic / Concept",
+                      "primary_memory_tier":  "$sm",
+                      "secondary_memory_tiers":  [
+                                                     "$sp",
+                                                     "$ep"
+                                                 ],
+                      "semantic_function":  "detect-semantic-delta",
+                      "default_promotion_route":  "$ep/$sp-\u003e$sm"
+                  },
+                  {
+                      "verb":  "DEDUPLICATE",
+                      "slug":  "deduplicate",
+                      "layer":  "Transformation / Derivation Layer",
+                      "layer_order":  3,
+                      "definition":  "Remove duplicates using a declared identity key or hash.",
+                      "example":  "DEDUPLICATE entities by (type,name,source).",
+                      "processing_band":  "Semantic / Concept",
+                      "primary_memory_tier":  "$sm",
+                      "secondary_memory_tiers":  [
+                                                     "$pr"
+                                                 ],
+                      "semantic_function":  "dedupe-before-retention",
+                      "default_promotion_route":  "$sm-\u003e$pr"
+                  },
+                  {
+                      "verb":  "SYNTHESIZE",
+                      "slug":  "synthesize",
+                      "layer":  "Synthesis / Cognitive Layer",
+                      "layer_order":  4,
+                      "definition":  "Integrate multiple inputs into a coherent unified representation.",
+                      "example":  "SYNTHESIZE A + B into sum_ab.",
+                      "processing_band":  "Semantic / Concept",
+                      "primary_memory_tier":  "$sm",
+                      "secondary_memory_tiers":  [
+                                                     "$sp",
+                                                     "$ep",
+                                                     "$pr"
+                                                 ],
+                      "semantic_function":  "synthesize-meaning",
+                      "default_promotion_route":  "$sp-\u003e$sm-\u003e$ep/$pr"
+                  },
+                  {
+                      "verb":  "SUMMARIZE",
+                      "slug":  "summarize",
+                      "layer":  "Synthesis / Cognitive Layer",
+                      "layer_order":  4,
+                      "definition":  "Compress content while preserving key meaning and salient facts.",
+                      "example":  "SUMMARIZE doc_A as sum_a.",
+                      "processing_band":  "Episodic / Trace",
+                      "primary_memory_tier":  "$ep",
+                      "secondary_memory_tiers":  [
+                                                     "$sm",
+                                                     "$pr"
+                                                 ],
+                      "semantic_function":  "compress-episode",
+                      "default_promotion_route":  "$sp/$sm-\u003e$ep-\u003e$pr"
+                  },
+                  {
+                      "verb":  "ABSTRACT",
+                      "slug":  "abstract",
+                      "layer":  "Synthesis / Cognitive Layer",
+                      "layer_order":  4,
+                      "definition":  "Lift details to higher-level concepts or categories.",
+                      "example":  "ABSTRACT log lines into incident themes.",
+                      "processing_band":  "Semantic / Concept",
+                      "primary_memory_tier":  "$sm",
+                      "secondary_memory_tiers":  [
+                                                     "$pr"
+                                                 ],
+                      "semantic_function":  "abstract-concept",
+                      "default_promotion_route":  "$sp-\u003e$sm-\u003e$pr"
+                  },
+                  {
+                      "verb":  "GENERALIZE",
+                      "slug":  "generalize",
+                      "layer":  "Synthesis / Cognitive Layer",
+                      "layer_order":  4,
+                      "definition":  "Extract patterns/rules that apply beyond observed instances.",
+                      "example":  "GENERALIZE extracted rules into policy_v1.",
+                      "processing_band":  "Semantic / Concept",
+                      "primary_memory_tier":  "$sm",
+                      "secondary_memory_tiers":  [
+                                                     "$pr"
+                                                 ],
+                      "semantic_function":  "generalize-pattern",
+                      "default_promotion_route":  "$sp-\u003e$sm-\u003e$pr"
+                  },
+                  {
+                      "verb":  "INFER",
+                      "slug":  "infer",
+                      "layer":  "Synthesis / Cognitive Layer",
+                      "layer_order":  4,
+                      "definition":  "Derive implicit facts from explicit evidence under a model/assumptions.",
+                      "example":  "INFER missing dates from surrounding context.",
+                      "processing_band":  "Semantic / Concept",
+                      "primary_memory_tier":  "$sm",
+                      "secondary_memory_tiers":  [
+                                                     "$sp",
+                                                     "$ep"
+                                                 ],
+                      "semantic_function":  "infer-normalized-fact",
+                      "default_promotion_route":  "$sp-\u003e$sm-\u003e$ep"
+                  },
+                  {
+                      "verb":  "REASON",
+                      "slug":  "reason",
+                      "layer":  "Synthesis / Cognitive Layer",
+                      "layer_order":  4,
+                      "definition":  "Perform multi-step inference across facts, constraints, and goals.",
+                      "example":  "REASON over $ROY to propose next actions.",
+                      "processing_band":  "Scratchpad / Working",
+                      "primary_memory_tier":  "$sp",
+                      "secondary_memory_tiers":  [
+                                                     "$sm"
+                                                 ],
+                      "semantic_function":  "deliberate-in-active-context",
+                      "default_promotion_route":  "$sp-\u003e$sm"
+                  },
+                  {
+                      "verb":  "COMPOSE",
+                      "slug":  "compose",
+                      "layer":  "Synthesis / Cognitive Layer",
+                      "layer_order":  4,
+                      "definition":  "Assemble structured outputs from components in a target format.",
+                      "example":  "COMPOSE the final report from sum_a and metrics.",
+                      "processing_band":  "Scratchpad / Working",
+                      "primary_memory_tier":  "$sp",
+                      "secondary_memory_tiers":  [
+                                                     "$sm"
+                                                 ],
+                      "semantic_function":  "assemble-output-structure",
+                      "default_promotion_route":  "$sp-\u003e$sm"
+                  },
+                  {
+                      "verb":  "FORMULATE",
+                      "slug":  "formulate",
+                      "layer":  "Synthesis / Cognitive Layer",
+                      "layer_order":  4,
+                      "definition":  "Construct a formal representation (spec, query, plan) from intent.",
+                      "example":  "FORMULATE a Cypher query for all nodes linked to A.",
+                      "processing_band":  "Scratchpad / Working",
+                      "primary_memory_tier":  "$sp",
+                      "secondary_memory_tiers":  [
+                                                     "$sm"
+                                                 ],
+                      "semantic_function":  "shape-hypothesis-or-plan",
+                      "default_promotion_route":  "$sp-\u003e$sm"
+                  },
+                  {
+                      "verb":  "CONTEXTUALIZE",
+                      "slug":  "contextualize",
+                      "layer":  "Synthesis / Cognitive Layer",
+                      "layer_order":  4,
+                      "definition":  "Embed data within its operational or domain context for correct use.",
+                      "example":  "CONTEXTUALIZE S_AB with project constraints from SCW29.",
+                      "processing_band":  "Semantic / Concept",
+                      "primary_memory_tier":  "$sm",
+                      "secondary_memory_tiers":  [
+                                                     "$sp",
+                                                     "$ep",
+                                                     "$pr"
+                                                 ],
+                      "semantic_function":  "synthesize-meaning",
+                      "default_promotion_route":  "$sp-\u003e$sm-\u003e$ep/$pr"
+                  },
+                  {
+                      "verb":  "INTERPRET",
+                      "slug":  "interpret",
+                      "layer":  "Synthesis / Cognitive Layer",
+                      "layer_order":  4,
+                      "definition":  "Assign meaning/labels to observations using a reference frame.",
+                      "example":  "INTERPRET anomaly scores as \u0027degraded\u0027 vs \u0027healthy\u0027.",
+                      "processing_band":  "Semantic / Concept",
+                      "primary_memory_tier":  "$sm",
+                      "secondary_memory_tiers":  [
+                                                     "$sp",
+                                                     "$ep",
+                                                     "$pr"
+                                                 ],
+                      "semantic_function":  "synthesize-meaning",
+                      "default_promotion_route":  "$sp-\u003e$sm-\u003e$ep/$pr"
+                  },
+                  {
+                      "verb":  "DISTILL",
+                      "slug":  "distill",
+                      "layer":  "Synthesis / Cognitive Layer",
+                      "layer_order":  4,
+                      "definition":  "Extract the highest-signal subset; remove redundancy/noise aggressively.",
+                      "example":  "DISTILL 200 pages into 12 key bullets.",
+                      "processing_band":  "Semantic / Concept",
+                      "primary_memory_tier":  "$sm",
+                      "secondary_memory_tiers":  [
+                                                     "$sp",
+                                                     "$ep",
+                                                     "$pr"
+                                                 ],
+                      "semantic_function":  "synthesize-meaning",
+                      "default_promotion_route":  "$sp-\u003e$sm-\u003e$ep/$pr"
+                  },
+                  {
+                      "verb":  "ENRICH",
+                      "slug":  "enrich",
+                      "layer":  "Enrichment Layer",
+                      "layer_order":  5,
+                      "definition":  "Add external or contextual information to increase completeness.",
+                      "example":  "ENRICH sum_ab with citations from C.",
+                      "processing_band":  "Semantic / Concept",
+                      "primary_memory_tier":  "$sm",
+                      "secondary_memory_tiers":  [
+                                                     "$pr"
+                                                 ],
+                      "semantic_function":  "add-semantic-features",
+                      "default_promotion_route":  "$sp-\u003e$sm-\u003e$pr"
+                  },
+                  {
+                      "verb":  "AUGMENT",
+                      "slug":  "augment",
+                      "layer":  "Enrichment Layer",
+                      "layer_order":  5,
+                      "definition":  "Add derived features or supplemental fields to a dataset.",
+                      "example":  "AUGMENT entities with embedding vectors.",
+                      "processing_band":  "Semantic / Concept",
+                      "primary_memory_tier":  "$sm",
+                      "secondary_memory_tiers":  [
+                                                     "$pr"
+                                                 ],
+                      "semantic_function":  "augment-concept-packet",
+                      "default_promotion_route":  "$sp-\u003e$sm-\u003e$pr"
+                  },
+                  {
+                      "verb":  "ANNOTATE",
+                      "slug":  "annotate",
+                      "layer":  "Enrichment Layer",
+                      "layer_order":  5,
+                      "definition":  "Attach metadata notes, provenance, or comments to items.",
+                      "example":  "ANNOTATE each claim with source_id and line_range.",
+                      "processing_band":  "Semantic / Concept",
+                      "primary_memory_tier":  "$sm",
+                      "secondary_memory_tiers":  [
+                                                     "$ep",
+                                                     "$pr"
+                                                 ],
+                      "semantic_function":  "attach-semantic-metadata",
+                      "default_promotion_route":  "$sp-\u003e$sm-\u003e$ep/$pr"
+                  },
+                  {
+                      "verb":  "TAG",
+                      "slug":  "tag",
+                      "layer":  "Enrichment Layer",
+                      "layer_order":  5,
+                      "definition":  "Apply categorical labels for routing, filtering, or grouping.",
+                      "example":  "TAG nodes as \u0027needs_review\u0027.",
+                      "processing_band":  "Semantic / Concept",
+                      "primary_memory_tier":  "$sm",
+                      "secondary_memory_tiers":  [
+                                                     "$ep",
+                                                     "$pr"
+                                                 ],
+                      "semantic_function":  "apply-concept-tags",
+                      "default_promotion_route":  "$sp-\u003e$sm-\u003e$ep/$pr"
+                  },
+                  {
+                      "verb":  "EMBED",
+                      "slug":  "embed",
+                      "layer":  "Enrichment Layer",
+                      "layer_order":  5,
+                      "definition":  "Compute vector embeddings for retrieval, clustering, or similarity.",
+                      "example":  "EMBED paragraphs into vector_store_v1.",
+                      "processing_band":  "Semantic / Concept",
+                      "primary_memory_tier":  "$sm",
+                      "secondary_memory_tiers":  [
+                                                     "$pr"
+                                                 ],
+                      "semantic_function":  "vectorize-for-semantic-retrieval",
+                      "default_promotion_route":  "$sm-\u003e$pr"
+                  },
+                  {
+                      "verb":  "LINK",
+                      "slug":  "link",
+                      "layer":  "Enrichment Layer",
+                      "layer_order":  5,
+                      "definition":  "Create explicit references/edges between related items.",
+                      "example":  "LINK sum_a.claim_12 to source_doc_B.",
+                      "processing_band":  "Semantic / Concept",
+                      "primary_memory_tier":  "$sm",
+                      "secondary_memory_tiers":  [
+                                                     "$pr"
+                                                 ],
+                      "semantic_function":  "link-entities-or-concepts",
+                      "default_promotion_route":  "$sm-\u003e$pr"
+                  },
+                  {
+                      "verb":  "CROSS-REFERENCE",
+                      "slug":  "cross-reference",
+                      "layer":  "Enrichment Layer",
+                      "layer_order":  5,
+                      "definition":  "Create bidirectional links across datasets for traceability.",
+                      "example":  "CROSS-REFERENCE entities across A and C by alias.",
+                      "processing_band":  "Semantic / Concept",
+                      "primary_memory_tier":  "$sm",
+                      "secondary_memory_tiers":  [
+                                                     "$pr"
+                                                 ],
+                      "semantic_function":  "cross-link-knowledge",
+                      "default_promotion_route":  "$sm-\u003e$pr"
+                  },
+                  {
+                      "verb":  "RESOLVE",
+                      "slug":  "resolve",
+                      "layer":  "Enrichment Layer",
+                      "layer_order":  5,
+                      "definition":  "Perform entity resolution: merge aliases into a single identity.",
+                      "example":  "RESOLVE \u0027IBM\u0027 and \u0027International Business Machines\u0027 into one node.",
+                      "processing_band":  "Semantic / Concept",
+                      "primary_memory_tier":  "$sm",
+                      "secondary_memory_tiers":  [
+                                                     "$pr"
+                                                 ],
+                      "semantic_function":  "resolve-entity-or-fact",
+                      "default_promotion_route":  "$sp-\u003e$sm-\u003e$pr"
+                  },
+                  {
+                      "verb":  "DISAMBIGUATE",
+                      "slug":  "disambiguate",
+                      "layer":  "Enrichment Layer",
+                      "layer_order":  5,
+                      "definition":  "Differentiate similarly named entities using context/evidence.",
+                      "example":  "DISAMBIGUATE \u0027Paris\u0027 (TX) vs \u0027Paris\u0027 (FR).",
+                      "processing_band":  "Semantic / Concept",
+                      "primary_memory_tier":  "$sm",
+                      "secondary_memory_tiers":  [
+                                                     "$pr"
+                                                 ],
+                      "semantic_function":  "remove-alias-collision",
+                      "default_promotion_route":  "$sp-\u003e$sm-\u003e$pr"
+                  },
+                  {
+                      "verb":  "ROUTE",
+                      "slug":  "route",
+                      "layer":  "Routing / Control Flow Layer",
+                      "layer_order":  8,
+                      "definition":  "Send an artifact/state to the next agent/tool/action.",
+                      "example":  "ROUTE sum_ab to Maxey00 for verification.",
+                      "processing_band":  "Scratchpad / Working",
+                      "primary_memory_tier":  "$sp",
+                      "secondary_memory_tiers":  [
+                                                     "$ep"
+                                                 ],
+                      "semantic_function":  "route-or-sequence",
+                      "default_promotion_route":  "$sp"
+                  },
+                  {
+                      "verb":  "BRANCH",
+                      "slug":  "branch",
+                      "layer":  "Routing / Control Flow Layer",
+                      "layer_order":  8,
+                      "definition":  "Split execution based on a condition.",
+                      "example":  "BRANCH if coverage \u003c 0.9 then FETCH more.",
+                      "processing_band":  "Scratchpad / Working",
+                      "primary_memory_tier":  "$sp",
+                      "secondary_memory_tiers":  [
+                                                     "$ep"
+                                                 ],
+                      "semantic_function":  "route-or-sequence",
+                      "default_promotion_route":  "$sp"
+                  },
+                  {
+                      "verb":  "FORK",
+                      "slug":  "fork",
+                      "layer":  "Routing / Control Flow Layer",
+                      "layer_order":  8,
+                      "definition":  "Spawn parallel execution paths.",
+                      "example":  "FORK Maxey3 and Maxey4 to SYNTHESIZE A and B concurrently.",
+                      "processing_band":  "Scratchpad / Working",
+                      "primary_memory_tier":  "$sp",
+                      "secondary_memory_tiers":  [
+                                                     "$ep"
+                                                 ],
+                      "semantic_function":  "route-or-sequence",
+                      "default_promotion_route":  "$sp"
+                  },
+                  {
+                      "verb":  "MERGE_PATHS",
+                      "slug":  "merge_paths",
+                      "layer":  "Routing / Control Flow Layer",
+                      "layer_order":  8,
+                      "definition":  "Recombine parallel branches into a single continuation.",
+                      "example":  "MERGE_PATHS results from Maxey3 and Maxey4 into sum_ab.",
+                      "processing_band":  "Scratchpad / Working",
+                      "primary_memory_tier":  "$sp",
+                      "secondary_memory_tiers":  [
+                                                     "$ep"
+                                                 ],
+                      "semantic_function":  "route-or-sequence",
+                      "default_promotion_route":  "$sp"
+                  },
+                  {
+                      "verb":  "ITERATE",
+                      "slug":  "iterate",
+                      "layer":  "Routing / Control Flow Layer",
+                      "layer_order":  8,
+                      "definition":  "Repeat a step over items or until a stopping condition.",
+                      "example":  "ITERATE over all URLs and SCRAPE each.",
+                      "processing_band":  "Scratchpad / Working",
+                      "primary_memory_tier":  "$sp",
+                      "secondary_memory_tiers":  [
+                                                     "$ep"
+                                                 ],
+                      "semantic_function":  "route-or-sequence",
+                      "default_promotion_route":  "$sp"
+                  },
+                  {
+                      "verb":  "RETRY",
+                      "slug":  "retry",
+                      "layer":  "Routing / Control Flow Layer",
+                      "layer_order":  8,
+                      "definition":  "Re-execute an operation after failure under policy.",
+                      "example":  "RETRY FETCH URL_A with backoff=2s.",
+                      "processing_band":  "Scratchpad / Working",
+                      "primary_memory_tier":  "$sp",
+                      "secondary_memory_tiers":  [
+                                                     "$ep"
+                                                 ],
+                      "semantic_function":  "route-or-sequence",
+                      "default_promotion_route":  "$sp"
+                  },
+                  {
+                      "verb":  "HALT",
+                      "slug":  "halt",
+                      "layer":  "Routing / Control Flow Layer",
+                      "layer_order":  8,
+                      "definition":  "Stop workflow execution immediately under guard conditions.",
+                      "example":  "HALT when safety_policy_violation is detected.",
+                      "processing_band":  "Scratchpad / Working",
+                      "primary_memory_tier":  "$sp",
+                      "secondary_memory_tiers":  [
+                                                     "$ep"
+                                                 ],
+                      "semantic_function":  "route-or-sequence",
+                      "default_promotion_route":  "$sp"
+                  },
+                  {
+                      "verb":  "DEFER",
+                      "slug":  "defer",
+                      "layer":  "Routing / Control Flow Layer",
+                      "layer_order":  8,
+                      "definition":  "Delay execution to a later time or trigger.",
+                      "example":  "DEFER enrichment until citations are available.",
+                      "processing_band":  "Scratchpad / Working",
+                      "primary_memory_tier":  "$sp",
+                      "secondary_memory_tiers":  [
+                                                     "$ep"
+                                                 ],
+                      "semantic_function":  "route-or-sequence",
+                      "default_promotion_route":  "$sp"
+                  },
+                  {
+                      "verb":  "PRIORITIZE",
+                      "slug":  "prioritize",
+                      "layer":  "Routing / Control Flow Layer",
+                      "layer_order":  8,
+                      "definition":  "Reorder tasks based on urgency/importance/cost.",
+                      "example":  "PRIORITIZE VERIFY before PUBLISH.",
+                      "processing_band":  "Scratchpad / Working",
+                      "primary_memory_tier":  "$sp",
+                      "secondary_memory_tiers":  [
+                                                     "$ep"
+                                                 ],
+                      "semantic_function":  "route-or-sequence",
+                      "default_promotion_route":  "$sp"
+                  },
+                  {
+                      "verb":  "QUEUE",
+                      "slug":  "queue",
+                      "layer":  "Routing / Control Flow Layer",
+                      "layer_order":  8,
+                      "definition":  "Place work into an execution queue for later processing.",
+                      "example":  "QUEUE long-running SIMULATE jobs for off-peak.",
+                      "processing_band":  "Scratchpad / Working",
+                      "primary_memory_tier":  "$sp",
+                      "secondary_memory_tiers":  [
+                                                     "$ep"
+                                                 ],
+                      "semantic_function":  "route-or-sequence",
+                      "default_promotion_route":  "$sp"
+                  },
+                  {
+                      "verb":  "STORE",
+                      "slug":  "store",
+                      "layer":  "State \u0026 Memory Layer",
+                      "layer_order":  6,
+                      "definition":  "Persist data to a durable store (episodic/persistent/db).",
+                      "example":  "STORE sum_final in $ep under key=task_123.",
+                      "processing_band":  "Persistent / Durable Agent",
+                      "primary_memory_tier":  "$pr",
+                      "secondary_memory_tiers":  [
+                                                     "$ep"
+                                                 ],
+                      "semantic_function":  "retain-durable-memory",
+                      "default_promotion_route":  "$ep/$sm-\u003e$pr"
+                  },
+                  {
+                      "verb":  "CACHE",
+                      "slug":  "cache",
+                      "layer":  "State \u0026 Memory Layer",
+                      "layer_order":  6,
+                      "definition":  "Store data temporarily for fast reuse within a short horizon.",
+                      "example":  "CACHE embeddings in Redis for quick RETRIEVE.",
+                      "processing_band":  "Scratchpad / Working",
+                      "primary_memory_tier":  "$sp",
+                      "secondary_memory_tiers":  [
+                                                     "$ep"
+                                                 ],
+                      "semantic_function":  "hot-cache",
+                      "default_promotion_route":  "$sp"
+                  },
+                  {
+                      "verb":  "COMMIT",
+                      "slug":  "commit",
+                      "layer":  "State \u0026 Memory Layer",
+                      "layer_order":  6,
+                      "definition":  "Finalize and make writes durable/visible as a unit.",
+                      "example":  "COMMIT the Neo4j transaction for $ROY updates.",
+                      "processing_band":  "Persistent / Durable Agent",
+                      "primary_memory_tier":  "$pr",
+                      "secondary_memory_tiers":  [
+                                                     "$ep",
+                                                     "$sm"
+                                                 ],
+                      "semantic_function":  "make-durable",
+                      "default_promotion_route":  "$ep/$sm-\u003e$pr"
+                  },
+                  {
+                      "verb":  "ROLLBACK",
+                      "slug":  "rollback",
+                      "layer":  "State \u0026 Memory Layer",
+                      "layer_order":  6,
+                      "definition":  "Revert state to the last committed checkpoint/transaction.",
+                      "example":  "ROLLBACK the graph write if VALIDATE fails.",
+                      "processing_band":  "Episodic / Trace",
+                      "primary_memory_tier":  "$ep",
+                      "secondary_memory_tiers":  [
+                                                     "$pr"
+                                                 ],
+                      "semantic_function":  "revert-to-known-state",
+                      "default_promotion_route":  "$pr-\u003e$ep"
+                  },
+                  {
+                      "verb":  "PROMOTE",
+                      "slug":  "promote",
+                      "layer":  "State \u0026 Memory Layer",
+                      "layer_order":  6,
+                      "definition":  "Move data across memory tiers with gating (e.g., $sp→$ep→$pr).",
+                      "example":  "PROMOTE verified summary from $sp to $ep.",
+                      "processing_band":  "Cross-Tier Memory Control",
+                      "primary_memory_tier":  "$ep",
+                      "secondary_memory_tiers":  [
+                                                     "$sm",
+                                                     "$pr",
+                                                     "$pm"
+                                                 ],
+                      "semantic_function":  "tier-promotion",
+                      "default_promotion_route":  "$sp-\u003e$ep-\u003e$sm-\u003e$pr-\u003e$pm"
+                  },
+                  {
+                      "verb":  "ARCHIVE",
+                      "slug":  "archive",
+                      "layer":  "State \u0026 Memory Layer",
+                      "layer_order":  6,
+                      "definition":  "Move data to long-term storage for retention and retrieval.",
+                      "example":  "ARCHIVE raw captures to cold storage.",
+                      "processing_band":  "Persistent / Durable Agent",
+                      "primary_memory_tier":  "$pr",
+                      "secondary_memory_tiers":  [
+                                                     "$ep"
+                                                 ],
+                      "semantic_function":  "cold-retain",
+                      "default_promotion_route":  "$ep/$pr"
+                  },
+                  {
+                      "verb":  "INDEX",
+                      "slug":  "index",
+                      "layer":  "State \u0026 Memory Layer",
+                      "layer_order":  6,
+                      "definition":  "Create search structures for fast lookup (inverted index/vector/graph).",
+                      "example":  "INDEX S_AB by entity_id and alias.",
+                      "processing_band":  "Semantic / Concept",
+                      "primary_memory_tier":  "$sm",
+                      "secondary_memory_tiers":  [
+                                                     "$pr"
+                                                 ],
+                      "semantic_function":  "index-for-semantic-retrieval",
+                      "default_promotion_route":  "$sm-\u003e$pr"
+                  },
+                  {
+                      "verb":  "VERSION",
+                      "slug":  "version",
+                      "layer":  "State \u0026 Memory Layer",
+                      "layer_order":  6,
+                      "definition":  "Create a versioned snapshot identifier for reproducibility.",
+                      "example":  "VERSION schema_v1 → schema_v2.",
+                      "processing_band":  "Episodic / Trace",
+                      "primary_memory_tier":  "$ep",
+                      "secondary_memory_tiers":  [
+                                                     "$pr",
+                                                     "$pm"
+                                                 ],
+                      "semantic_function":  "version-state",
+                      "default_promotion_route":  "$ep-\u003e$pr"
+                  },
+                  {
+                      "verb":  "CHECKPOINT",
+                      "slug":  "checkpoint",
+                      "layer":  "State \u0026 Memory Layer",
+                      "layer_order":  6,
+                      "definition":  "Save intermediate state to enable resume/replay.",
+                      "example":  "CHECKPOINT SCW0 at tick_0042.",
+                      "processing_band":  "Episodic / Trace",
+                      "primary_memory_tier":  "$ep",
+                      "secondary_memory_tiers":  [
+                                                     "$sp"
+                                                 ],
+                      "semantic_function":  "save-resume-point",
+                      "default_promotion_route":  "$sp-\u003e$ep"
+                  },
+                  {
+                      "verb":  "VERIFY",
+                      "slug":  "verify",
+                      "layer":  "Evaluation / Verification Layer",
+                      "layer_order":  7,
+                      "definition":  "Check that outputs match expected properties or ground truth.",
+                      "example":  "VERIFY citations support each claim in sum_final.",
+                      "processing_band":  "Episodic / Trace",
+                      "primary_memory_tier":  "$ep",
+                      "secondary_memory_tiers":  [
+                                                     "$sm"
+                                                 ],
+                      "semantic_function":  "verify-with-evidence",
+                      "default_promotion_route":  "$sp/$sm-\u003e$ep"
+                  },
+                  {
+                      "verb":  "VALIDATE",
+                      "slug":  "validate",
+                      "layer":  "Evaluation / Verification Layer",
+                      "layer_order":  7,
+                      "definition":  "Validate logic/consistency constraints beyond schema (invariants, semantics).",
+                      "example":  "VALIDATE that all edges in $ROY have valid endpoints.",
+                      "processing_band":  "Episodic / Trace",
+                      "primary_memory_tier":  "$ep",
+                      "secondary_memory_tiers":  [
+                                                     "$sm"
+                                                 ],
+                      "semantic_function":  "validate-claim-or-output",
+                      "default_promotion_route":  "$sp/$sm-\u003e$ep"
+                  },
+                  {
+                      "verb":  "ASSERT",
+                      "slug":  "assert",
+                      "layer":  "Evaluation / Verification Layer",
+                      "layer_order":  7,
+                      "definition":  "Enforce an invariant; fail fast if violated.",
+                      "example":  "ASSERT no PII is present before PUBLISH.",
+                      "processing_band":  "Permanent / Policy",
+                      "primary_memory_tier":  "$pm",
+                      "secondary_memory_tiers":  [
+                                                     "$ep",
+                                                     "$sm"
+                                                 ],
+                      "semantic_function":  "enforce-invariant",
+                      "default_promotion_route":  "$pm"
+                  },
+                  {
+                      "verb":  "TEST",
+                      "slug":  "test",
+                      "layer":  "Evaluation / Verification Layer",
+                      "layer_order":  7,
+                      "definition":  "Execute a test procedure or evaluation harness.",
+                      "example":  "TEST the workflow against fixture_A.",
+                      "processing_band":  "Episodic / Trace",
+                      "primary_memory_tier":  "$ep",
+                      "secondary_memory_tiers":  [
+                                                     "$sm"
+                                                 ],
+                      "semantic_function":  "test-behavior",
+                      "default_promotion_route":  "$sp-\u003e$ep"
+                  },
+                  {
+                      "verb":  "SCORE",
+                      "slug":  "score",
+                      "layer":  "Evaluation / Verification Layer",
+                      "layer_order":  7,
+                      "definition":  "Assign a numeric score using a defined metric function.",
+                      "example":  "SCORE summaries by factuality_metric.",
+                      "processing_band":  "Semantic / Concept",
+                      "primary_memory_tier":  "$sm",
+                      "secondary_memory_tiers":  [
+                                                     "$ep"
+                                                 ],
+                      "semantic_function":  "score-semantic-quality",
+                      "default_promotion_route":  "$sp-\u003e$sm-\u003e$ep"
+                  },
+                  {
+                      "verb":  "RANK",
+                      "slug":  "rank",
+                      "layer":  "Evaluation / Verification Layer",
+                      "layer_order":  7,
+                      "definition":  "Order candidates by scores or preference model.",
+                      "example":  "RANK candidate plans by expected utility.",
+                      "processing_band":  "Semantic / Concept",
+                      "primary_memory_tier":  "$sm",
+                      "secondary_memory_tiers":  [
+                                                     "$ep"
+                                                 ],
+                      "semantic_function":  "rank-by-relevance",
+                      "default_promotion_route":  "$sm-\u003e$ep"
+                  },
+                  {
+                      "verb":  "COMPARE",
+                      "slug":  "compare",
+                      "layer":  "Evaluation / Verification Layer",
+                      "layer_order":  7,
+                      "definition":  "Contrast outputs or versions to select/diagnose differences.",
+                      "example":  "COMPARE sum_v1 vs sum_v2 for regressions.",
+                      "processing_band":  "Semantic / Concept",
+                      "primary_memory_tier":  "$sm",
+                      "secondary_memory_tiers":  [
+                                                     "$ep"
+                                                 ],
+                      "semantic_function":  "compare-candidates",
+                      "default_promotion_route":  "$sp-\u003e$sm-\u003e$ep"
+                  },
+                  {
+                      "verb":  "AUDIT",
+                      "slug":  "audit",
+                      "layer":  "Evaluation / Verification Layer",
+                      "layer_order":  7,
+                      "definition":  "Trace lineage/provenance and verify compliance with policy.",
+                      "example":  "AUDIT tool usage and memory promotions in SCW0 logs.",
+                      "processing_band":  "Permanent / Policy",
+                      "primary_memory_tier":  "$pm",
+                      "secondary_memory_tiers":  [
+                                                     "$ep",
+                                                     "$pr"
+                                                 ],
+                      "semantic_function":  "audit-governance-and-trace",
+                      "default_promotion_route":  "$ep/$pr->$pm"
+                  },
+                  {
+                      "verb":  "TRACE",
+                      "slug":  "trace",
+                      "layer":  "Evaluation / Verification Layer",
+                      "layer_order":  7,
+                      "definition":  "Follow execution path and record spans for observability/debug.",
+                      "example":  "TRACE each agent span from tick_1 to tick_n.",
+                      "processing_band":  "Episodic / Trace",
+                      "primary_memory_tier":  "$ep",
+                      "secondary_memory_tiers":  [
+                                                     "$pm"
+                                                 ],
+                      "semantic_function":  "record-trace",
+                      "default_promotion_route":  "$sp-\u003e$ep"
+                  },
+                  {
+                      "verb":  "EXPORT",
+                      "slug":  "export",
+                      "layer":  "Output / Delivery Layer",
+                      "layer_order":  9,
+                      "definition":  "Send structured data from the system boundary to an external target.",
+                      "example":  "EXPORT the synthesized data from SCW2 to Maxey00.",
+                      "processing_band":  "Episodic / Trace",
+                      "primary_memory_tier":  "$ep",
+                      "secondary_memory_tiers":  [
+                                                     "$sp"
+                                                 ],
+                      "semantic_function":  "externalize-artifact",
+                      "default_promotion_route":  "$sp-\u003e$ep"
+                  },
+                  {
+                      "verb":  "EMIT",
+                      "slug":  "emit",
+                      "layer":  "Output / Delivery Layer",
+                      "layer_order":  9,
+                      "definition":  "Produce an event/message for downstream consumers.",
+                      "example":  "EMIT a \u0027task_complete\u0027 event with artifact hashes.",
+                      "processing_band":  "Episodic / Trace",
+                      "primary_memory_tier":  "$ep",
+                      "secondary_memory_tiers":  [
+                                                     "$sp"
+                                                 ],
+                      "semantic_function":  "emit-or-serialize",
+                      "default_promotion_route":  "$sp-\u003e$ep"
+                  },
+                  {
+                      "verb":  "PUBLISH",
+                      "slug":  "publish",
+                      "layer":  "Output / Delivery Layer",
+                      "layer_order":  9,
+                      "definition":  "Make an artifact available to users/systems with discoverability.",
+                      "example":  "PUBLISH the final report to the internal portal.",
+                      "processing_band":  "Persistent / Durable Agent",
+                      "primary_memory_tier":  "$pr",
+                      "secondary_memory_tiers":  [
+                                                     "$pm",
+                                                     "$ep"
+                                                 ],
+                      "semantic_function":  "publish-approved-output",
+                      "default_promotion_route":  "$ep/$pr->$pm"
+                  },
+                  {
+                      "verb":  "RENDER",
+                      "slug":  "render",
+                      "layer":  "Output / Delivery Layer",
+                      "layer_order":  9,
+                      "definition":  "Present data in a human-consumable form (UI/text/PDF).",
+                      "example":  "RENDER sum_final as a single-spaced document.",
+                      "processing_band":  "Scratchpad / Working",
+                      "primary_memory_tier":  "$sp",
+                      "secondary_memory_tiers":  [
+                                                     "$ep"
+                                                 ],
+                      "semantic_function":  "render-for-user",
+                      "default_promotion_route":  "$sp-\u003e$ep"
+                  },
+                  {
+                      "verb":  "SERIALIZE",
+                      "slug":  "serialize",
+                      "layer":  "Output / Delivery Layer",
+                      "layer_order":  9,
+                      "definition":  "Convert an in-memory object into a transfer format (JSON/CSV/etc.).",
+                      "example":  "SERIALIZE S_AB to CSV for review.",
+                      "processing_band":  "Episodic / Trace",
+                      "primary_memory_tier":  "$ep",
+                      "secondary_memory_tiers":  [
+                                                     "$sp"
+                                                 ],
+                      "semantic_function":  "serialize-transport-packet",
+                      "default_promotion_route":  "$sp-\u003e$ep"
+                  },
+                  {
+                      "verb":  "TRANSMIT",
+                      "slug":  "transmit",
+                      "layer":  "Output / Delivery Layer",
+                      "layer_order":  9,
+                      "definition":  "Send data over a transport channel/protocol.",
+                      "example":  "TRANSMIT the manifest via HTTPS to endpoint_X.",
+                      "processing_band":  "Episodic / Trace",
+                      "primary_memory_tier":  "$ep",
+                      "secondary_memory_tiers":  [
+                                                     "$sp"
+                                                 ],
+                      "semantic_function":  "deliver-packet",
+                      "default_promotion_route":  "$sp-\u003e$ep"
+                  },
+                  {
+                      "verb":  "NOTIFY",
+                      "slug":  "notify",
+                      "layer":  "Output / Delivery Layer",
+                      "layer_order":  9,
+                      "definition":  "Alert stakeholders/agents about state changes or required action.",
+                      "example":  "NOTIFY Maxey5 that VERIFY failed.",
+                      "processing_band":  "Episodic / Trace",
+                      "primary_memory_tier":  "$ep",
+                      "secondary_memory_tiers":  [
+                                                     "$sp"
+                                                 ],
+                      "semantic_function":  "emit-status-signal",
+                      "default_promotion_route":  "$sp-\u003e$ep"
+                  },
+                  {
+                      "verb":  "LINK_NODES",
+                      "slug":  "link_nodes",
+                      "layer":  "Advanced Graph-native / Agentic-specific Layer",
+                      "layer_order":  10,
+                      "definition":  "Create graph edges between nodes with typed relationships and properties.",
+                      "example":  "LINK_NODES (A)-[:CITES]-\u003e(B) in $ROY.",
+                      "processing_band":  "Semantic / Concept",
+                      "primary_memory_tier":  "$sm",
+                      "secondary_memory_tiers":  [
+                                                     "$pr"
+                                                 ],
+                      "semantic_function":  "write-graph-link",
+                      "default_promotion_route":  "$sm-\u003e$pr"
+                  },
+                  {
+                      "verb":  "PROPAGATE",
+                      "slug":  "propagate",
+                      "layer":  "Advanced Graph-native / Agentic-specific Layer",
+                      "layer_order":  10,
+                      "definition":  "Spread state/labels/scores across graph neighborhoods.",
+                      "example":  "PROPAGATE risk_score from compromised node to neighbors.",
+                      "processing_band":  "Semantic / Concept",
+                      "primary_memory_tier":  "$sm",
+                      "secondary_memory_tiers":  [
+                                                     "$pr"
+                                                 ],
+                      "semantic_function":  "propagate-semantic-signal",
+                      "default_promotion_route":  "$sm-\u003e$pr"
+                  },
+                  {
+                      "verb":  "REWEIGHT",
+                      "slug":  "reweight",
+                      "layer":  "Advanced Graph-native / Agentic-specific Layer",
+                      "layer_order":  10,
+                      "definition":  "Adjust edge/node weights for routing, ranking, or inference.",
+                      "example":  "REWEIGHT edges by recency and source trust.",
+                      "processing_band":  "Semantic / Concept",
+                      "primary_memory_tier":  "$sm",
+                      "secondary_memory_tiers":  [
+                                                     "$pr"
+                                                 ],
+                      "semantic_function":  "adjust-edge-salience",
+                      "default_promotion_route":  "$sm-\u003e$pr"
+                  },
+                  {
+                      "verb":  "TRAVERSE",
+                      "slug":  "traverse",
+                      "layer":  "Advanced Graph-native / Agentic-specific Layer",
+                      "layer_order":  10,
+                      "definition":  "Walk graph paths to discover related nodes or compute features.",
+                      "example":  "TRAVERSE $ROY from entity=A depth=3.",
+                      "processing_band":  "Semantic / Concept",
+                      "primary_memory_tier":  "$sm",
+                      "secondary_memory_tiers":  [
+                                                     "$pr",
+                                                     "$sp"
+                                                 ],
+                      "semantic_function":  "traverse-knowledge-graph",
+                      "default_promotion_route":  "$pr/$sm-\u003e$sp"
+                  },
+                  {
+                      "verb":  "COLLAPSE_GRAPH",
+                      "slug":  "collapse_graph",
+                      "layer":  "Advanced Graph-native / Agentic-specific Layer",
+                      "layer_order":  10,
+                      "definition":  "Reduce graph complexity by merging nodes/edges under rules.",
+                      "example":  "COLLAPSE_GRAPH duplicate aliases into a canonical node.",
+                      "processing_band":  "Semantic / Concept",
+                      "primary_memory_tier":  "$sm",
+                      "secondary_memory_tiers":  [
+                                                     "$pr"
+                                                 ],
+                      "semantic_function":  "collapse-graph-abstraction",
+                      "default_promotion_route":  "$sm-\u003e$pr"
+                  },
+                  {
+                      "verb":  "EXPAND_GRAPH",
+                      "slug":  "expand_graph",
+                      "layer":  "Advanced Graph-native / Agentic-specific Layer",
+                      "layer_order":  10,
+                      "definition":  "Add nodes/edges to increase coverage or represent new relations.",
+                      "example":  "EXPAND_GRAPH with new entities from C.",
+                      "processing_band":  "Semantic / Concept",
+                      "primary_memory_tier":  "$sm",
+                      "secondary_memory_tiers":  [
+                                                     "$pr"
+                                                 ],
+                      "semantic_function":  "expand-neighborhood",
+                      "default_promotion_route":  "$sm-\u003e$pr"
+                  },
+                  {
+                      "verb":  "SIMULATE",
+                      "slug":  "simulate",
+                      "layer":  "Advanced Graph-native / Agentic-specific Layer",
+                      "layer_order":  10,
+                      "definition":  "Execute a hypothetical run to evaluate plans or outcomes.",
+                      "example":  "SIMULATE plan_v2 before COMMIT.",
+                      "processing_band":  "Scratchpad / Working",
+                      "primary_memory_tier":  "$sp",
+                      "secondary_memory_tiers":  [
+                                                     "$sm",
+                                                     "$ep"
+                                                 ],
+                      "semantic_function":  "simulate-state-space",
+                      "default_promotion_route":  "$sp-\u003e$ep/$sm"
+                  },
+                  {
+                      "verb":  "RECONSTRUCT",
+                      "slug":  "reconstruct",
+                      "layer":  "Advanced Graph-native / Agentic-specific Layer",
+                      "layer_order":  10,
+                      "definition":  "Rebuild state from lineage/logs/checkpoints for replay.",
+                      "example":  "RECONSTRUCT SCW26 state from checkpoint_v1.",
+                      "processing_band":  "Semantic / Concept",
+                      "primary_memory_tier":  "$sm",
+                      "secondary_memory_tiers":  [
+                                                     "$ep",
+                                                     "$pr"
+                                                 ],
+                      "semantic_function":  "reconstruct-semantic-path",
+                      "default_promotion_route":  "$ep/$pr-\u003e$sm"
+                  },
+                  {
+                      "verb":  "MATERIALIZE",
+                      "slug":  "materialize",
+                      "layer":  "Advanced Graph-native / Agentic-specific Layer",
+                      "layer_order":  10,
+                      "definition":  "Compute and persist a previously lazy/virtual view.",
+                      "example":  "MATERIALIZE the derived edges for fast TRAVERSE.",
+                      "processing_band":  "Persistent / Durable Agent",
+                      "primary_memory_tier":  "$pr",
+                      "secondary_memory_tiers":  [
+                                                     "$sm"
+                                                 ],
+                      "semantic_function":  "materialize-view-or-edge-set",
+                      "default_promotion_route":  "$sm-\u003e$pr"
+                  },
+                  {
+                      "verb":  "DERIVE_PATH",
+                      "slug":  "derive_path",
+                      "layer":  "Advanced Graph-native / Agentic-specific Layer",
+                      "layer_order":  10,
+                      "definition":  "Compute an optimal workflow path under constraints/cost model.",
+                      "example":  "DERIVE_PATH from goal=PASS_EXAM to actions sequence.",
+                      "processing_band":  "Semantic / Concept",
+                      "primary_memory_tier":  "$sm",
+                      "secondary_memory_tiers":  [
+                                                     "$pr",
+                                                     "$ep"
+                                                 ],
+                      "semantic_function":  "derive-semantic-path",
+                      "default_promotion_route":  "$sm-\u003e$ep/$pr"
+                  }
+              ]
+}
+

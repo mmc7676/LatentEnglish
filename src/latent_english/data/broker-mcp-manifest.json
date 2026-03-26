@@ -1,0 +1,49 @@
+{
+  "mcp_id": "broker_mcp",
+  "purpose": "Normalize and govern access from core roles to specialization, knowledge, validator, tool, memory, and SCW services.",
+  "provides": [
+    "routing",
+    "permission-check",
+    "schema-check",
+    "compatibility-check",
+    "provenance-log"
+  ],
+  "contract_version": "1.0.0",
+  "requires_auth": true,
+  "permissions": {
+    "read": [
+      "registry",
+      "knowledge",
+      "memory-metadata"
+    ],
+    "write": [
+      "memory-plan",
+      "trace-log"
+    ],
+    "execute": [
+      "tool-routing",
+      "validator-routing",
+      "scw-mount"
+    ]
+  },
+  "compatibility": [
+    "specialization_registry_mcp",
+    "knowledge_mcp",
+    "tool_mcp",
+    "validator_mcp",
+    "memory_mcp",
+    "scw_runtime_mcp"
+  ],
+  "endpoints": [
+    {
+      "name": "route",
+      "kind": "rpc",
+      "path": "/route"
+    },
+    {
+      "name": "check_acl",
+      "kind": "rpc",
+      "path": "/check-acl"
+    }
+  ]
+}

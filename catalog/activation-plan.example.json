@@ -1,0 +1,77 @@
+{
+  "activation_id": "act-demo-001",
+  "task_id": "demo-build-maxey0-runtime",
+  "active_roles": [
+    {
+      "role_id": "maxey0_orchestrator",
+      "reasons": [
+        "final synthesis"
+      ],
+      "owned_capabilities": [
+        "decompose-task",
+        "synthesize-output"
+      ]
+    },
+    {
+      "role_id": "maxey1_intake_classifier",
+      "reasons": [
+        "extract constraints"
+      ],
+      "owned_capabilities": [
+        "classify-intent",
+        "extract-constraints"
+      ]
+    },
+    {
+      "role_id": "maxey6_procedural_compiler",
+      "reasons": [
+        "emit repeatable contracts"
+      ],
+      "owned_capabilities": [
+        "derive-procedure",
+        "emit-playbook"
+      ]
+    },
+    {
+      "role_id": "maxey9_evidence_conflict_auditor",
+      "reasons": [
+        "schema and contradiction checks"
+      ],
+      "owned_capabilities": [
+        "detect-conflict",
+        "score-confidence"
+      ]
+    }
+  ],
+  "handoff_edges": [
+    {
+      "from": "maxey1_intake_classifier",
+      "to": "maxey0_orchestrator",
+      "artifact": "task_envelope"
+    },
+    {
+      "from": "maxey0_orchestrator",
+      "to": "maxey6_procedural_compiler",
+      "artifact": "TaskIR"
+    },
+    {
+      "from": "maxey6_procedural_compiler",
+      "to": "maxey9_evidence_conflict_auditor",
+      "artifact": "draft_contracts"
+    }
+  ],
+  "validation_owners": [
+    "maxey9_evidence_conflict_auditor",
+    "maxey7_policy_guardian"
+  ],
+  "memory_acl_plan": [
+    "maxey6_procedural_compiler may write PR",
+    "maxey4_episodic_encoder may write EP"
+  ],
+  "execution_order": [
+    "maxey1_intake_classifier",
+    "maxey0_orchestrator",
+    "maxey6_procedural_compiler",
+    "maxey9_evidence_conflict_auditor"
+  ]
+}

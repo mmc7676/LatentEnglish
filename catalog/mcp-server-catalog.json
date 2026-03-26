@@ -1,0 +1,40 @@
+{
+  "mcp_servers": [
+    {
+      "mcp_id": "broker_mcp",
+      "purpose": "Normalize and govern access from core roles to specialization, knowledge, validator, tool, memory, and SCW services.",
+      "provides": ["routing", "permission-check", "schema-check", "compatibility-check", "provenance-log"],
+      "contract_version": "1.0.0",
+      "requires_auth": true
+    },
+    {
+      "mcp_id": "tool_mcp",
+      "purpose": "Broker controlled execution tools.",
+      "provides": ["tool-routing", "filesystem", "artifact-write"],
+      "contract_version": "1.0.0",
+      "requires_auth": true
+    },
+    {
+      "mcp_id": "memory_mcp",
+      "purpose": "Typed graph and tiered memory access.",
+      "provides": ["query-memory", "write-memory", "graph-links"],
+      "contract_version": "1.0.0",
+      "requires_auth": true
+    },
+    {
+      "mcp_id": "validator_mcp",
+      "purpose": "Schema and evidence validation.",
+      "provides": ["run-validator", "schema-check", "evidence-audit"],
+      "contract_version": "1.0.0",
+      "requires_auth": true
+    },
+    {
+      "mcp_id": "scw_runtime_mcp",
+      "purpose": "SCW lifecycle control and sandbox mounting.",
+      "provides": ["mount-scw", "close-scw", "replay-scw"],
+      "contract_version": "1.0.0",
+      "requires_auth": true
+    }
+  ]
+}
+

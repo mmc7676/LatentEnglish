@@ -1,0 +1,43 @@
+{
+  "adaptation_id": "adapt-demo-001",
+  "task_id": "demo-build-maxey0-runtime",
+  "insufficiencies": [
+    "needs cloud deployment specialization",
+    "needs graph storage specialization"
+  ],
+  "overlay_bindings": [
+    {
+      "role_id": "maxey6_procedural_compiler",
+      "specialization_id": "deployment-platform-pack"
+    },
+    {
+      "role_id": "maxey8_graph_linker",
+      "specialization_id": "memory-graph-ops-pack"
+    }
+  ],
+  "ephemeral_roles": [
+    {
+      "role_id": "ephemeral_contract_validator",
+      "purpose": "cross-check schema bundles",
+      "capabilities": [
+        "validate-json-bundles",
+        "check-contract-coverage"
+      ]
+    }
+  ],
+  "mcp_attachments": [
+    "broker_mcp",
+    "tool_mcp",
+    "memory_mcp"
+  ],
+  "reroute_edges": [
+    "maxey6_procedural_compiler -> ephemeral_contract_validator -> maxey9_evidence_conflict_auditor"
+  ],
+  "fallback_policy": {
+    "mode": "abort-specialization-attach",
+    "conditions": [
+      "missing-required-validator",
+      "acl-denied"
+    ]
+  }
+}

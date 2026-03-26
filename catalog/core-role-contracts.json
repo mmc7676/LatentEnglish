@@ -1,0 +1,236 @@
+{
+  "contracts": [
+    {
+      "role_id": "maxey0_orchestrator",
+      "receives": [
+        "TaskIR",
+        "ActivationPlan",
+        "AdaptationPlan"
+      ],
+      "emits": [
+        "final_result",
+        "execution_trace"
+      ],
+      "may_read": [
+        "SP",
+        "EP"
+      ],
+      "may_write": [
+        "SP",
+        "EP"
+      ],
+      "may_not_do": [
+        "bypass-policy"
+      ]
+    },
+    {
+      "role_id": "maxey1_intake_classifier",
+      "receives": [
+        "raw_task"
+      ],
+      "emits": [
+        "normalized_request",
+        "task_envelope"
+      ],
+      "may_read": [
+        "SP"
+      ],
+      "may_write": [
+        "SP"
+      ],
+      "may_not_do": [
+        "bypass-policy"
+      ]
+    },
+    {
+      "role_id": "maxey2_working_memory_manager",
+      "receives": [
+        "task_envelope",
+        "retrieval_results"
+      ],
+      "emits": [
+        "active_state",
+        "open_loops"
+      ],
+      "may_read": [
+        "SP"
+      ],
+      "may_write": [
+        "SP"
+      ],
+      "may_not_do": [
+        "bypass-policy"
+      ]
+    },
+    {
+      "role_id": "maxey3_retrieval_router",
+      "receives": [
+        "TaskIR",
+        "active_state"
+      ],
+      "emits": [
+        "retrieval_plan",
+        "retrieval_results"
+      ],
+      "may_read": [
+        "SP",
+        "PR",
+        "PM"
+      ],
+      "may_write": [
+        "SP",
+        "PR",
+        "PM"
+      ],
+      "may_not_do": [
+        "bypass-policy"
+      ]
+    },
+    {
+      "role_id": "maxey4_episodic_encoder",
+      "receives": [
+        "execution_trace"
+      ],
+      "emits": [
+        "episode_summary",
+        "promotion_candidates"
+      ],
+      "may_read": [
+        "EP"
+      ],
+      "may_write": [
+        "EP"
+      ],
+      "may_not_do": [
+        "bypass-policy"
+      ]
+    },
+    {
+      "role_id": "maxey5_semantic_synthesizer",
+      "receives": [
+        "episode_summary",
+        "evidence"
+      ],
+      "emits": [
+        "concept_nodes",
+        "fact_statements"
+      ],
+      "may_read": [
+        "PR"
+      ],
+      "may_write": [
+        "PR"
+      ],
+      "may_not_do": [
+        "bypass-policy"
+      ]
+    },
+    {
+      "role_id": "maxey6_procedural_compiler",
+      "receives": [
+        "episode_summary",
+        "task_patterns"
+      ],
+      "emits": [
+        "procedure_nodes",
+        "playbooks"
+      ],
+      "may_read": [
+        "PR"
+      ],
+      "may_write": [
+        "PR"
+      ],
+      "may_not_do": [
+        "bypass-policy"
+      ]
+    },
+    {
+      "role_id": "maxey7_policy_guardian",
+      "receives": [
+        "TaskIR",
+        "ActivationPlan",
+        "AdaptationPlan"
+      ],
+      "emits": [
+        "policy_decisions",
+        "acl_decisions"
+      ],
+      "may_read": [
+        "PM",
+        "PR"
+      ],
+      "may_write": [
+        "PM",
+        "PR"
+      ],
+      "may_not_do": [
+        "write-domain-artifacts-without-owner"
+      ]
+    },
+    {
+      "role_id": "maxey8_graph_linker",
+      "receives": [
+        "concept_nodes",
+        "procedure_nodes",
+        "artifact_refs"
+      ],
+      "emits": [
+        "graph_edges"
+      ],
+      "may_read": [
+        "PR"
+      ],
+      "may_write": [
+        "PR"
+      ],
+      "may_not_do": [
+        "bypass-policy"
+      ]
+    },
+    {
+      "role_id": "maxey9_evidence_conflict_auditor",
+      "receives": [
+        "retrieval_results",
+        "draft_outputs"
+      ],
+      "emits": [
+        "audit_findings",
+        "confidence_scores"
+      ],
+      "may_read": [
+        "SP",
+        "PR"
+      ],
+      "may_write": [
+        "SP",
+        "PR"
+      ],
+      "may_not_do": [
+        "bypass-policy"
+      ]
+    },
+    {
+      "role_id": "maxey10_revision_pruning_steward",
+      "receives": [
+        "promotion_candidates",
+        "graph_edges"
+      ],
+      "emits": [
+        "revision_actions",
+        "canonical_forms"
+      ],
+      "may_read": [
+        "PR",
+        "PM"
+      ],
+      "may_write": [
+        "PR",
+        "PM"
+      ],
+      "may_not_do": [
+        "bypass-policy"
+      ]
+    }
+  ]
+}
